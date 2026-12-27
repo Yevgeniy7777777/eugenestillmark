@@ -3,8 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eugene Stillmark | Commercial Real Estate Photography, Dallas–Fort Worth, Texas</title>
-<meta name="description" content="Commercial real estate, architectural and drone photography in Dallas–Fort Worth, Texas. Serving Fort Worth, Dallas, Plano, Richardson, Bedford, Arlington and surrounding areas.">
+<title>Commercial Real Estate Photographer in Dallas–Fort Worth | Eugene Stillmark</title>
+<meta name="keywords" content="commercial real estate photographer Fort Worth, commercial real estate photographer Dallas, architectural photographer Dallas Fort Worth, drone photographer DFW, commercial real estate photography Weatherford, commercial real estate photography Denton, commercial real estate photography Lewisville, commercial real estate photography Frisco, commercial real estate photography McKinney, commercial real estate photography Allen, commercial real estate photography Garland, commercial real estate photography Mesquite, commercial real estate photography Grand Prairie, commercial real estate photography Carrollton, commercial real estate photography Grapevine, commercial real estate photography Southlake, commercial real estate photography Keller, commercial real estate photography Mansfield, commercial real estate photography Burleson, commercial real estate photography Aledo, commercial real estate photography Azle, commercial real estate photography Saginaw, commercial real estate photography Haslet, commercial real estate photography Roanoke, commercial real estate photography Flower Mound, commercial real estate photography Coppell, commercial real estate photography Addison, commercial real estate photography Las Colinas, commercial real estate photography Plano, commercial real estate photography Richardson, commercial real estate photography Bedford, commercial real estate photography Arlington, commercial real estate photography Irving">
+<meta name="description" content="Eugene Stillmark is a commercial real estate and architectural photographer serving Fort Worth, Dallas, Weatherford, Denton, Lewisville, Frisco, McKinney, Arlington, Plano and Irving, Texas. Office, retail, industrial, interior and FAA Part 107 drone photography.">
+<link rel="canonical" href="https://eugenestillmark.com/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Commercial Real Estate Photographer in Dallas–Fort Worth | Eugene Stillmark">
+<meta property="og:description" content="Eugene Stillmark is a commercial real estate and architectural photographer serving Fort Worth, Dallas, Weatherford, Denton, Lewisville, Frisco, McKinney, Arlington, Plano and Irving, Texas. Office, retail, industrial, interior and FAA Part 107 drone photography.">
+<meta property="og:url" content="https://eugenestillmark.com/">
+<meta property="og:image" content="https://eugenestillmark.com/06.jpg">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: #b8b8b5; color: #111; }
@@ -12,16 +20,55 @@
   .logo { font-size: 18px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
   nav a { margin-left: 32px; color: #111; text-decoration: none; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
   nav a:hover { text-decoration: underline; }
-  .hero { height: 100vh; background: #9a9a97 url("hero.jpg") center/cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 48px 96px; }
-  .hero h1 { font-size: 36px; font-weight: 700; letter-spacing: -1px; line-height: 1.05; max-width: 800px; }
-  .hero p { margin-top: 16px; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; }
-  .btn { display: inline-block; margin-top: 40px; padding: 16px 40px; border: 2px solid #111; color: #111; text-decoration: none; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; width: fit-content; }
+
+  /* Headline sits on the grey background, never on the photograph,
+     so every word stays readable. Lots of air; one small photograph
+     tucked into the lower right corner. */
+  .intro { padding: 176px 48px 0; display: grid; grid-template-columns: minmax(0, 1fr) 36%; column-gap: 48px; align-items: end; }
+  .intro .place { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 28px; }
+  .intro h1 { font-size: clamp(40px, 5vw, 68px); font-weight: 700; letter-spacing: -2px; line-height: 1.02; }
+  .btn { display: inline-block; margin-top: 44px; padding: 16px 40px; background: transparent; border: 2px solid #111; border-radius: 0; color: #111; text-decoration: none; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; width: fit-content; }
   .btn:hover { background: #111; color: #b8b8b5; }
+
+  /* The atrium, small in the corner — a framed print on a grey wall. */
+  .photo { align-self: end; justify-self: end; width: 100%; margin-right: 0; }
+  .photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .photo figcaption { margin-top: 14px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #333; text-align: right; }
+
+  .area { padding: 88px 48px 96px; max-width: 860px; }
+  .area h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 16px; }
+  .area p { font-size: 16px; line-height: 1.7; margin-bottom: 14px; }
+
   footer { padding: 32px 48px; font-size: 12px; letter-spacing: 1px; color: #333; border-top: 1px solid #888; line-height: 1.8; }
   .links { margin-top: 8px; }
   .links a { color: #333; margin-right: 20px; }
-  @media (max-width: 700px) { header { padding: 16px 20px; flex-direction: column; gap: 12px; } nav a { margin: 0 8px; font-size: 11px; } .hero { padding: 0 20px 64px; } .hero h1 { font-size: 34px; } footer { padding: 24px 20px; } }
+
+  @media (max-width: 700px) {
+    header { padding: 16px 20px; flex-direction: column; gap: 12px; }
+    nav a { margin: 0 8px; font-size: 11px; }
+    .intro { padding: 168px 20px 0; grid-template-columns: 1fr; }
+    .intro h1 { font-size: 38px; letter-spacing: -1px; }
+    .photo { width: min(420px, 78%); justify-self: end; margin-top: 48px; }
+    .area { padding: 64px 20px 72px; }
+    footer { padding: 24px 20px; }
+  }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Eugene Stillmark",
+  "legalName": "ES Photography LLC",
+  "url": "https://eugenestillmark.com/",
+  "image": "https://eugenestillmark.com/06.jpg",
+  "email": "info@esphotography.pro",
+  "telephone": "+1-682-394-1344",
+  "description": "Commercial real estate, architectural and drone photography in Dallas–Fort Worth, Texas.",
+  "areaServed": ["Fort Worth", "Dallas", "Plano", "Richardson", "Bedford", "Arlington", "Irving", "Weatherford", "Denton", "Lewisville", "Frisco", "McKinney", "Allen", "Garland", "Mesquite", "Grand Prairie", "Carrollton", "Grapevine", "Southlake", "Keller", "Mansfield", "Burleson", "Aledo", "Azle", "Saginaw", "Haslet", "Roanoke", "Flower Mound", "Coppell", "Addison", "Las Colinas", "Dallas–Fort Worth"],
+  "address": {"@type": "PostalAddress", "addressLocality": "Fort Worth", "addressRegion": "TX", "addressCountry": "US"},
+  "knowsAbout": ["Commercial real estate photography","Architectural photography","Drone photography","Aerial roof documentation"]
+}
+</script>
 </head>
 <body>
 <header>
@@ -35,13 +82,27 @@
     <a href="pay.html">Payment</a>
   </nav>
 </header>
-<section class="hero">
-  <h1>Architectural &amp; Commercial Real Estate Photography</h1>
-  <p>Dallas–Fort Worth, Texas</p>
-  <a class="btn" href="book.html">Book a shoot</a>
+
+<section class="intro">
+  <div class="intro-text">
+    <p class="place">Dallas–Fort Worth, Texas</p>
+    <h1>Architectural &amp; Commercial Real Estate Photography</h1>
+    <a class="btn" href="book.html">Book a shoot</a>
+  </div>
+  <figure class="photo">
+    <img src="06.jpg" alt="Commercial building atrium photographed in Dallas–Fort Worth, Texas">
+    <figcaption>Atrium — Dallas–Fort Worth</figcaption>
+  </figure>
 </section>
+
+<section class="area">
+  <h2>Commercial Real Estate Photographer in Dallas–Fort Worth</h2>
+  <p>Eugene Stillmark photographs office buildings, retail centers, industrial properties and commercial interiors for brokers, owners, developers and property managers across Dallas–Fort Worth and surrounding cities.</p>
+  <p>Every shoot combines architectural exteriors with true vertical lines, natural-light interiors and FAA Part 107 drone photography, so a property can be marketed with one consistent set of images.</p>
+</section>
+
 <footer>
-  © ES Photography LLC · Serving Fort Worth, Dallas, Plano, Richardson, Bedford, Arlington, Irving and surrounding areas
+  © ES Photography LLC · Serving Dallas–Fort Worth and surrounding cities
   <div class="links"><a href="prep.html">Shoot Prep</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
 </footer>
 </body>
