@@ -94,7 +94,7 @@
     <label class="opt"><span class="left"><input type="radio" name="package" value="Photography only — from $499" data-price="499" data-name="Photography only"><span>Photography only<small>Up to 15 edited images, no drone</small></span></span><span class="price">$499</span></label>
 
     <h3>Add-ons</h3>
-    <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Aerial / drone photos +$249" data-price="249" data-name="Aerial / drone photos"><span>Aerial / drone photos<small>5–8 images: facade, site, parking, context. FAA Part 107. Property outline $25 per image</small></span></span><span class="price">+$249</span></label>
+    <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Aerial / drone photos, 10 images +$219" data-price="219" data-name="Aerial / drone photos, 10 images"><span>Aerial / drone photos<small>10 images: facade, site, parking, context. FAA Part 107. Property outline $25 per image</small></span></span><span class="price">+$219</span></label>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Aerial video +$299" data-price="299" data-name="Aerial video"><span>Aerial video<small>30–60 seconds, orbit and reveal</small></span></span><span class="price">+$299</span></label>
     <div class="opt"><span class="left"><span>Property outline images<small>One outline image is included in Essential, Complete and Premium. Outside those packages, and for each additional outline image, $25 per image</small></span></span></div>
     <select id="outline" name="property_outline_images">
@@ -125,6 +125,12 @@
       <option value="Additional virtual staging, 4 images +$156" data-price="156" data-name="Additional virtual staging, 4 images">4 images — +$156</option>
       <option value="Additional virtual staging, 5 images +$195" data-price="195" data-name="Additional virtual staging, 5 images">5 images — +$195</option>
       <option value="Additional virtual staging, 10 images +$390" data-price="390" data-name="Additional virtual staging, 10 images">10 images — +$390</option>
+    </select>
+    <div class="opt"><span class="left"><span>Floor plan<small>Measured floor plan (Cubicasa), add-on during a shoot: $149 up to 5,000 sq ft; larger spaces priced by size</small></span></span></div>
+    <select id="floorplan" name="floor_plan">
+      <option value="No floor plan" data-price="0" data-name="No floor plan">No floor plan</option>
+      <option value="Floor plan (Cubicasa), up to 5,000 sq ft +$149" data-price="149" data-name="Floor plan up to 5,000 sq ft">Up to 5,000 sq ft — +$149</option>
+      <option value="Floor plan (Cubicasa), over 5,000 sq ft — by size" data-price="0" data-name="Floor plan over 5,000 sq ft (by size)">Over 5,000 sq ft — priced by size</option>
     </select>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Rush delivery +$149" data-price="149" data-name="Rush delivery"><span>Rush delivery<small>Photos the same day, by 10 PM</small></span></span><span class="price">+$149</span></label>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="10 additional images +$150" data-price="150" data-name="10 additional images"><span>10 additional images<small>Beyond the package count</small></span></span><span class="price">+$150</span></label>
@@ -157,7 +163,7 @@
 
   <div class="item" style="margin-top:48px;">
     <p class="label">À la carte</p>
-    <p class="note">Marketing photography from $499 (up to 15 images) · Extended shoot from $649 (up to 25) · Drone-only visit from $399 · Video walkthrough from $599 · 360 tour from $299 · Twilight visit from $299 · Property outline $25 per image outside Essential/Complete/Premium (one included in each) · Virtual staging for empty offices: one image included in Essential/Complete/Premium, additional images $39 each · Roof documentation by roof size: up to 10,000 sq ft $499 · 10,000–25,000 sq ft $649 · 25,000–50,000 sq ft $899 · larger by quote. As an add-on during a shoot, $200 less per tier (+$299 / +$449 / +$699). For property owners, insurance agencies, adjusters and roofing companies. Photographic documentation only — not an inspection, diagnosis or leak-detection service. Additional license for a third party (owner, architect, contractor, tenant, new broker): 50% of the original fee, minimum $249. Brand and advertising use from $750.</p>
+    <p class="note">Marketing photography from $499 (up to 15 images) · Extended shoot from $649 (up to 25) · Aerial / drone photos add-on $219 (10 images); drone-only visit from $299 · Video walkthrough from $599 · 360 tour from $299 · Twilight visit from $299 · Property outline $25 per image outside Essential/Complete/Premium (one included in each) · Virtual staging for empty offices: one image included in Essential/Complete/Premium, additional images $39 each · Floor plan (Cubicasa) add-on $149 up to 5,000 sq ft, larger by size · Roof documentation by roof size: up to 10,000 sq ft $499 · 10,000–25,000 sq ft $649 · 25,000–50,000 sq ft $899 · larger by quote. As an add-on during a shoot, $200 less per tier (+$299 / +$449 / +$699). For property owners, insurance agencies, adjusters and roofing companies. Photographic documentation only — not an inspection, diagnosis or leak-detection service. Additional license for a third party (owner, architect, contractor, tenant, new broker): 50% of the original fee, minimum $249. Brand and advertising use from $750.</p>
   </div>
 
   <div class="item">
@@ -191,6 +197,10 @@
     var sopt = staging.options[staging.selectedIndex];
     sum += parseInt(sopt.dataset.price, 10);
     if (parseInt(sopt.dataset.price, 10) > 0) parts.push(sopt.dataset.name + ' ' + money(parseInt(sopt.dataset.price, 10)));
+    var floorplan = document.getElementById('floorplan');
+    var fopt = floorplan.options[floorplan.selectedIndex];
+    sum += parseInt(fopt.dataset.price, 10);
+    if (parseInt(fopt.dataset.price, 10) > 0 || fopt.dataset.name.indexOf('by size') > -1) parts.push(fopt.dataset.name + ' ' + money(parseInt(fopt.dataset.price, 10)));
     var travel = document.getElementById('travel');
     var opt = travel.options[travel.selectedIndex];
     sum += parseInt(opt.dataset.price, 10);
