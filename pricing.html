@@ -68,19 +68,19 @@
   <div class="item">
     <p class="label">Essential</p>
     <p class="value">from $649</p>
-    <p class="note">Marketing photography, up to 15 edited images — exterior, interior, signage, parking — plus 5 aerial photos. License and 24-hour delivery included.</p>
+    <p class="note">Marketing photography, up to 15 edited images — exterior, interior, signage, parking — plus 5 aerial photos, including one property outline image and one virtual staging image. License and 24-hour delivery included.</p>
   </div>
 
   <div class="item">
     <p class="label">Complete</p>
     <p class="value">from $899</p>
-    <p class="note">Photography up to 25 images, 8 aerial photos with aerial video, and a 60–90 second horizontal video walkthrough. The full marketing set in one visit.</p>
+    <p class="note">Photography up to 25 images, 8 aerial photos including one property outline image, one virtual staging image, aerial video, and a 60–90 second horizontal video walkthrough. The full marketing set in one visit.</p>
   </div>
 
   <div class="item">
     <p class="label">Premium</p>
     <p class="value">from $1,499</p>
-    <p class="note">Everything in Complete, up to 30 images, plus a 360 virtual tour (up to 10,000 sq ft) and same-day photo delivery.</p>
+    <p class="note">Everything in Complete, up to 30 images, one property outline image and one virtual staging image, plus a 360 virtual tour (up to 10,000 sq ft) and same-day photo delivery.</p>
   </div>
 
   <h2>Build your estimate</h2>
@@ -88,24 +88,43 @@
 
   <form class="calc" id="estimate" action="https://formspree.io/f/mdeebppb" method="POST">
     <h3>Package</h3>
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Essential — from $649" data-price="649" data-name="Essential package"><span>Essential<small>Up to 15 images + 5 aerial photos</small></span></span><span class="price">$649</span></label>
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Complete — from $899" data-price="899" data-name="Complete package" checked><span>Complete<small>Up to 25 images + aerial photo &amp; video + video walkthrough</small></span></span><span class="price">$899</span></label>
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Premium — from $1,499" data-price="1499" data-name="Premium package"><span>Premium<small>Complete + 360 tour + same-day photos</small></span></span><span class="price">$1,499</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="package" value="Essential — from $649" data-price="649" data-name="Essential package"><span>Essential<small>Up to 15 images + 5 aerial photos + 1 property outline + 1 virtual staging</small></span></span><span class="price">$649</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="package" value="Complete — from $899" data-price="899" data-name="Complete package" checked><span>Complete<small>Up to 25 images + aerial photo &amp; video + 1 property outline + 1 virtual staging + video walkthrough</small></span></span><span class="price">$899</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="package" value="Premium — from $1,499" data-price="1499" data-name="Premium package"><span>Premium<small>Complete incl. 1 property outline + 1 virtual staging + 360 tour + same-day photos</small></span></span><span class="price">$1,499</span></label>
     <label class="opt"><span class="left"><input type="radio" name="package" value="Photography only — from $499" data-price="499" data-name="Photography only"><span>Photography only<small>Up to 15 edited images, no drone</small></span></span><span class="price">$499</span></label>
 
     <h3>Add-ons</h3>
-    <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Aerial / drone photos +$249" data-price="249" data-name="Aerial / drone photos"><span>Aerial / drone photos<small>5–8 images: facade, site, parking, context. FAA Part 107</small></span></span><span class="price">+$249</span></label>
+    <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Aerial / drone photos +$249" data-price="249" data-name="Aerial / drone photos"><span>Aerial / drone photos<small>5–8 images: facade, site, parking, context. FAA Part 107. Property outline $25 per image</small></span></span><span class="price">+$249</span></label>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Aerial video +$299" data-price="299" data-name="Aerial video"><span>Aerial video<small>30–60 seconds, orbit and reveal</small></span></span><span class="price">+$299</span></label>
+    <div class="opt"><span class="left"><span>Property outline images<small>One outline image is included in Essential, Complete and Premium. Outside those packages, and for each additional outline image, $25 per image</small></span></span></div>
+    <select id="outline" name="property_outline_images">
+      <option value="No additional property outline images" data-price="0" data-name="No additional property outline images">No additional outline images</option>
+      <option value="1 property outline image +$25" data-price="25" data-name="1 additional property outline image">1 image — +$25</option>
+      <option value="2 property outline images +$50" data-price="50" data-name="2 additional property outline images">2 images — +$50</option>
+      <option value="3 property outline images +$75" data-price="75" data-name="3 additional property outline images">3 images — +$75</option>
+      <option value="4 property outline images +$100" data-price="100" data-name="4 additional property outline images">4 images — +$100</option>
+      <option value="5 property outline images +$125" data-price="125" data-name="5 additional property outline images">5 images — +$125</option>
+    </select>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Video walkthrough +$399" data-price="399" data-name="Video walkthrough"><span>Video walkthrough<small>60–90 seconds, horizontal: interior, exterior, drone</small></span></span><span class="price">+$399</span></label>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="360 virtual tour +$299" data-price="299" data-name="360 virtual tour"><span>360 virtual tour<small>Up to 5,000 sq ft, hosting included for 6 months</small></span></span><span class="price">+$299</span></label>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Twilight +$199" data-price="199" data-name="Twilight"><span>Twilight<small>Return at dusk, 3–5 images with all lights on</small></span></span><span class="price">+$199</span></label>
-    <div class="opt"><span class="left"><span>Roof documentation<small>Roof image grid, detail shots, annotated PDF report — for owners, insurance agencies, adjusters and roofing companies. Add-on price while on site; standalone visit by size: up to 10,000 sq ft $499 · 10,000–25,000 $649 · 25,000–50,000 $899 · larger by quote</small></span></span></div>
+    <div class="opt"><span class="left"><span>Roof documentation<small>Dated roof image grid and detail shots for owners, insurance agencies, adjusters and roofing companies. Photographic documentation only — no inspection, condition diagnosis, leak detection or repair recommendations. Add-on price while on site; standalone visit by size: up to 10,000 sq ft $499 · 10,000–25,000 $649 · 25,000–50,000 $899 · larger by quote</small></span></span></div>
     <select id="roof" name="roof_documentation">
       <option value="No roof documentation" data-price="0" data-name="No roof documentation">No roof documentation</option>
       <option value="Roof documentation add-on, up to 10,000 sq ft +$299" data-price="299" data-name="Roof documentation up to 10,000 sq ft (add-on)">Up to 10,000 sq ft — add-on +$299</option>
       <option value="Roof documentation add-on, 10,000–25,000 sq ft +$449" data-price="449" data-name="Roof documentation 10,000–25,000 sq ft (add-on)">10,000–25,000 sq ft — add-on +$449</option>
       <option value="Roof documentation add-on, 25,000–50,000 sq ft +$699" data-price="699" data-name="Roof documentation 25,000–50,000 sq ft (add-on)">25,000–50,000 sq ft — add-on +$699</option>
       <option value="Roof documentation over 50,000 sq ft — by quote" data-price="0" data-name="Roof documentation over 50,000 sq ft (by quote)">Over 50,000 sq ft — by quote</option>
+    </select>
+    <div class="opt"><span class="left"><span>Virtual staging<small>Digital furnishing for empty offices. One image is included in Essential, Complete and Premium; each additional image $39</small></span></span></div>
+    <select id="staging" name="virtual_staging_images">
+      <option value="No additional virtual staging" data-price="0" data-name="No additional virtual staging">No additional virtual staging</option>
+      <option value="Additional virtual staging, 1 image +$39" data-price="39" data-name="Additional virtual staging, 1 image">1 image — +$39</option>
+      <option value="Additional virtual staging, 2 images +$78" data-price="78" data-name="Additional virtual staging, 2 images">2 images — +$78</option>
+      <option value="Additional virtual staging, 3 images +$117" data-price="117" data-name="Additional virtual staging, 3 images">3 images — +$117</option>
+      <option value="Additional virtual staging, 4 images +$156" data-price="156" data-name="Additional virtual staging, 4 images">4 images — +$156</option>
+      <option value="Additional virtual staging, 5 images +$195" data-price="195" data-name="Additional virtual staging, 5 images">5 images — +$195</option>
+      <option value="Additional virtual staging, 10 images +$390" data-price="390" data-name="Additional virtual staging, 10 images">10 images — +$390</option>
     </select>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Rush delivery +$149" data-price="149" data-name="Rush delivery"><span>Rush delivery<small>Photos the same day, by 10 PM</small></span></span><span class="price">+$149</span></label>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="10 additional images +$150" data-price="150" data-name="10 additional images"><span>10 additional images<small>Beyond the package count</small></span></span><span class="price">+$150</span></label>
@@ -138,7 +157,7 @@
 
   <div class="item" style="margin-top:48px;">
     <p class="label">À la carte</p>
-    <p class="note">Marketing photography from $499 (up to 15 images) · Extended shoot from $649 (up to 25) · Drone-only visit from $399 · Video walkthrough from $599 · 360 tour from $299 · Twilight visit from $299 · Roof documentation by roof size: up to 10,000 sq ft $499 · 10,000–25,000 sq ft $649 · 25,000–50,000 sq ft $899 · larger by quote. As an add-on during a shoot, $200 less per tier (+$299 / +$449 / +$699). For property owners, insurance agencies, adjusters and roofing companies. Additional license for a third party (owner, architect, contractor, tenant, new broker): 50% of the original fee, minimum $249. Brand and advertising use from $750.</p>
+    <p class="note">Marketing photography from $499 (up to 15 images) · Extended shoot from $649 (up to 25) · Drone-only visit from $399 · Video walkthrough from $599 · 360 tour from $299 · Twilight visit from $299 · Property outline $25 per image outside Essential/Complete/Premium (one included in each) · Virtual staging for empty offices: one image included in Essential/Complete/Premium, additional images $39 each · Roof documentation by roof size: up to 10,000 sq ft $499 · 10,000–25,000 sq ft $649 · 25,000–50,000 sq ft $899 · larger by quote. As an add-on during a shoot, $200 less per tier (+$299 / +$449 / +$699). For property owners, insurance agencies, adjusters and roofing companies. Photographic documentation only — not an inspection, diagnosis or leak-detection service. Additional license for a third party (owner, architect, contractor, tenant, new broker): 50% of the original fee, minimum $249. Brand and advertising use from $750.</p>
   </div>
 
   <div class="item">
@@ -160,10 +179,18 @@
       sum += parseInt(el.dataset.price, 10);
       parts.push(el.dataset.name + ' ' + money(parseInt(el.dataset.price, 10)));
     });
+    var outline = document.getElementById('outline');
+    var oopt = outline.options[outline.selectedIndex];
+    sum += parseInt(oopt.dataset.price, 10);
+    if (parseInt(oopt.dataset.price, 10) > 0) parts.push(oopt.dataset.name + ' ' + money(parseInt(oopt.dataset.price, 10)));
     var roof = document.getElementById('roof');
     var ropt = roof.options[roof.selectedIndex];
     sum += parseInt(ropt.dataset.price, 10);
     if (parseInt(ropt.dataset.price, 10) > 0 || ropt.dataset.name.indexOf('by quote') > -1) parts.push(ropt.dataset.name + ' ' + money(parseInt(ropt.dataset.price, 10)));
+    var staging = document.getElementById('staging');
+    var sopt = staging.options[staging.selectedIndex];
+    sum += parseInt(sopt.dataset.price, 10);
+    if (parseInt(sopt.dataset.price, 10) > 0) parts.push(sopt.dataset.name + ' ' + money(parseInt(sopt.dataset.price, 10)));
     var travel = document.getElementById('travel');
     var opt = travel.options[travel.selectedIndex];
     sum += parseInt(opt.dataset.price, 10);
