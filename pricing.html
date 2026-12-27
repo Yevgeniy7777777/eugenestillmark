@@ -99,7 +99,14 @@
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Video walkthrough +$399" data-price="399" data-name="Video walkthrough"><span>Video walkthrough<small>60–90 seconds, horizontal: interior, exterior, drone</small></span></span><span class="price">+$399</span></label>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="360 virtual tour +$299" data-price="299" data-name="360 virtual tour"><span>360 virtual tour<small>Up to 5,000 sq ft, hosting included for 6 months</small></span></span><span class="price">+$299</span></label>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Twilight +$199" data-price="199" data-name="Twilight"><span>Twilight<small>Return at dusk, 3–5 images with all lights on</small></span></span><span class="price">+$199</span></label>
-    <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Roof documentation add-on +$299" data-price="299" data-name="Roof documentation"><span>Roof documentation<small>Roof image grid, detail shots, annotated PDF report — for owners, insurance agencies, adjusters and roofing companies. Add-on while on site; standalone visit from $499</small></span></span><span class="price">+$299</span></label>
+    <div class="opt"><span class="left"><span>Roof documentation<small>Roof image grid, detail shots, annotated PDF report — for owners, insurance agencies, adjusters and roofing companies. Add-on price while on site; standalone visit by size: up to 10,000 sq ft $499 · 10,000–25,000 $649 · 25,000–50,000 $899 · larger by quote</small></span></span></div>
+    <select id="roof" name="roof_documentation">
+      <option value="No roof documentation" data-price="0" data-name="No roof documentation">No roof documentation</option>
+      <option value="Roof documentation add-on, up to 10,000 sq ft +$299" data-price="299" data-name="Roof documentation up to 10,000 sq ft (add-on)">Up to 10,000 sq ft — add-on +$299</option>
+      <option value="Roof documentation add-on, 10,000–25,000 sq ft +$449" data-price="449" data-name="Roof documentation 10,000–25,000 sq ft (add-on)">10,000–25,000 sq ft — add-on +$449</option>
+      <option value="Roof documentation add-on, 25,000–50,000 sq ft +$699" data-price="699" data-name="Roof documentation 25,000–50,000 sq ft (add-on)">25,000–50,000 sq ft — add-on +$699</option>
+      <option value="Roof documentation over 50,000 sq ft — by quote" data-price="0" data-name="Roof documentation over 50,000 sq ft (by quote)">Over 50,000 sq ft — by quote</option>
+    </select>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Rush delivery +$149" data-price="149" data-name="Rush delivery"><span>Rush delivery<small>Photos the same day, by 10 PM</small></span></span><span class="price">+$149</span></label>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="10 additional images +$150" data-price="150" data-name="10 additional images"><span>10 additional images<small>Beyond the package count</small></span></span><span class="price">+$150</span></label>
 
@@ -131,7 +138,7 @@
 
   <div class="item" style="margin-top:48px;">
     <p class="label">À la carte</p>
-    <p class="note">Marketing photography from $499 (up to 15 images) · Extended shoot from $649 (up to 25) · Drone-only visit from $399 · Video walkthrough from $599 · 360 tour from $299 · Twilight visit from $299 · Roof documentation from $499 as a standalone visit ($499–$750 by size), or +$299 as an add-on during a shoot — for property owners, insurance agencies, adjusters and roofing companies. Additional license for a third party (owner, architect, contractor, tenant, new broker): 50% of the original fee, minimum $249. Brand and advertising use from $750.</p>
+    <p class="note">Marketing photography from $499 (up to 15 images) · Extended shoot from $649 (up to 25) · Drone-only visit from $399 · Video walkthrough from $599 · 360 tour from $299 · Twilight visit from $299 · Roof documentation by roof size: up to 10,000 sq ft $499 · 10,000–25,000 sq ft $649 · 25,000–50,000 sq ft $899 · larger by quote. As an add-on during a shoot, $200 less per tier (+$299 / +$449 / +$699). For property owners, insurance agencies, adjusters and roofing companies. Additional license for a third party (owner, architect, contractor, tenant, new broker): 50% of the original fee, minimum $249. Brand and advertising use from $750.</p>
   </div>
 
   <div class="item">
@@ -153,6 +160,10 @@
       sum += parseInt(el.dataset.price, 10);
       parts.push(el.dataset.name + ' ' + money(parseInt(el.dataset.price, 10)));
     });
+    var roof = document.getElementById('roof');
+    var ropt = roof.options[roof.selectedIndex];
+    sum += parseInt(ropt.dataset.price, 10);
+    if (parseInt(ropt.dataset.price, 10) > 0 || ropt.dataset.name.indexOf('by quote') > -1) parts.push(ropt.dataset.name + ' ' + money(parseInt(ropt.dataset.price, 10)));
     var travel = document.getElementById('travel');
     var opt = travel.options[travel.selectedIndex];
     sum += parseInt(opt.dataset.price, 10);
