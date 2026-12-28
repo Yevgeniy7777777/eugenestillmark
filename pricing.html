@@ -96,7 +96,11 @@
     <label class="opt"><span class="left"><input type="radio" name="package" value="Premium — from $1,499" data-price="1499" data-name="Premium package"><span>Premium<small>Up to 30 images + 8 aerial photos + one 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough + 360 tour up to 10,000 sq ft, hosting included + 1 property outline + 1 virtual staging + edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$1,499</span></label>
     <label class="opt"><span class="left"><input type="radio" name="package" value="Photography only — from $449" data-price="449" data-name="Photography only"><span>Photography only<small>Marketing photography, up to 15 edited images, no drone, edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$449</span></label>
 
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Roof documentation only" data-price="0" data-name="Roof documentation only"><span>Roof documentation only<small>No photo package — choose the roof size below. Standalone prices: up to 10,000 sq ft $499, up to 25,000 sq ft $649, up to 50,000 sq ft $899</small></span></span><span class="price">from $499</span></label>
+    <p class="note" style="margin:14px 0 4px;"><strong>Roof documentation only</strong><br>No photo package</p>
+    <label class="opt"><span class="left"><input type="radio" name="package" value="Roof documentation only, up to 10,000 sq ft $499" data-price="499" data-name="Roof documentation only, up to 10,000 sq ft"><span>Up to 10,000 sq ft</span></span><span class="price">$499</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="package" value="Roof documentation only, 10,000–25,000 sq ft $649" data-price="649" data-name="Roof documentation only, 10,000–25,000 sq ft"><span>10,000–25,000 sq ft</span></span><span class="price">$649</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="package" value="Roof documentation only, 25,000–50,000 sq ft $899" data-price="899" data-name="Roof documentation only, 25,000–50,000 sq ft"><span>25,000–50,000 sq ft</span></span><span class="price">$899</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="package" value="Roof documentation only, over 50,000 sq ft — by quote" data-price="0" data-name="Roof documentation only, over 50,000 sq ft" data-quote="roof documentation"><span>Over 50,000 sq ft</span></span><span class="price">by quote</span></label>
 
     <h3>Add-ons</h3>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="10 additional aerial / drone photos +$219" data-price="219" data-name="10 additional aerial / drone photos"><span>10 additional aerial / drone photos<small>Facade, site, parking, context. FAA Part 107</small></span></span><span class="price">+$219</span></label>
@@ -119,14 +123,12 @@
       <option value="360 virtual tour, over 10,000 sq ft — by quote" data-price="0" data-name="360 virtual tour over 10,000 sq ft" data-quote="360 virtual tour">Over 10,000 sq ft — by quote</option>
     </select>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Twilight +$199" data-price="199" data-name="Twilight"><span>Twilight<small>Return at dusk, 3–5 images with all lights on</small></span></span><span class="price">+$199</span></label>
-    <div class="opt"><span class="left"><label for="roof">Roof documentation<small>Dated roof image grid and detail shots for owners, insurance agencies, adjusters and roofing companies. Photographic documentation only — no inspection, condition diagnosis, leak detection or repair recommendations.</small><small>Roof documentation only<br>Up to 10,000 sq ft — $499<br>Up to 25,000 sq ft — $649<br>Up to 50,000 sq ft — $899<br><br>Added to a shoot at the same property on the same day<br>Up to 10,000 sq ft — add $299<br>Up to 25,000 sq ft — add $449<br>Up to 50,000 sq ft — add $699</small></label></span></div>
-    <select id="roof" name="roof_documentation">
-      <option value="Roof documentation not selected" data-price="0" data-name="Roof documentation not selected">Select roof documentation (optional)</option>
-      <option value="Roof documentation add-on, up to 10,000 sq ft +$299" data-price="299" data-name="Roof documentation up to 10,000 sq ft (add-on)" data-addon-price="299" data-addon-name="Roof documentation up to 10,000 sq ft (add-on)" data-addon-value="Roof documentation add-on, up to 10,000 sq ft +$299" data-addon-label="Up to 10,000 sq ft — add-on +$299" data-standalone-price="499" data-standalone-name="Roof documentation only, up to 10,000 sq ft" data-standalone-value="Roof documentation only, up to 10,000 sq ft $499" data-standalone-label="Up to 10,000 sq ft — $499">Up to 10,000 sq ft — add-on +$299</option>
-      <option value="Roof documentation add-on, 10,000–25,000 sq ft +$449" data-price="449" data-name="Roof documentation 10,000–25,000 sq ft (add-on)" data-addon-price="449" data-addon-name="Roof documentation 10,000–25,000 sq ft (add-on)" data-addon-value="Roof documentation add-on, 10,000–25,000 sq ft +$449" data-addon-label="10,000–25,000 sq ft — add-on +$449" data-standalone-price="649" data-standalone-name="Roof documentation only, 10,000–25,000 sq ft" data-standalone-value="Roof documentation only, 10,000–25,000 sq ft $649" data-standalone-label="10,000–25,000 sq ft — $649">10,000–25,000 sq ft — add-on +$449</option>
-      <option value="Roof documentation add-on, 25,000–50,000 sq ft +$699" data-price="699" data-name="Roof documentation 25,000–50,000 sq ft (add-on)" data-addon-price="699" data-addon-name="Roof documentation 25,000–50,000 sq ft (add-on)" data-addon-value="Roof documentation add-on, 25,000–50,000 sq ft +$699" data-addon-label="25,000–50,000 sq ft — add-on +$699" data-standalone-price="899" data-standalone-name="Roof documentation only, 25,000–50,000 sq ft" data-standalone-value="Roof documentation only, 25,000–50,000 sq ft $899" data-standalone-label="25,000–50,000 sq ft — $899">25,000–50,000 sq ft — add-on +$699</option>
-      <option value="Roof documentation over 50,000 sq ft — by quote" data-price="0" data-name="Roof documentation over 50,000 sq ft" data-quote="roof documentation">Over 50,000 sq ft — by quote</option>
-    </select>
+    <div class="opt"><span class="left"><span>Roof documentation<small>Dated roof image grid and detail shots for owners, insurance agencies, adjusters and roofing companies. Photographic documentation only — no inspection, condition diagnosis, leak detection or repair recommendations.</small><small><strong>Added to a shoot at the same property on the same day</strong></small></span></span></div>
+    <label class="opt"><span class="left"><input type="radio" name="roof_addon" value="No roof documentation add-on" data-price="0" data-name="No roof documentation add-on" checked><span>No roof documentation</span></span><span class="price">—</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="roof_addon" value="Roof documentation add-on, up to 10,000 sq ft +$299" data-price="299" data-name="Roof documentation up to 10,000 sq ft (add-on)"><span>Up to 10,000 sq ft</span></span><span class="price">+$299</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="roof_addon" value="Roof documentation add-on, 10,000–25,000 sq ft +$449" data-price="449" data-name="Roof documentation 10,000–25,000 sq ft (add-on)"><span>10,000–25,000 sq ft</span></span><span class="price">+$449</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="roof_addon" value="Roof documentation add-on, 25,000–50,000 sq ft +$699" data-price="699" data-name="Roof documentation 25,000–50,000 sq ft (add-on)"><span>25,000–50,000 sq ft</span></span><span class="price">+$699</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="roof_addon" value="Roof documentation add-on, over 50,000 sq ft — by quote" data-price="0" data-name="Roof documentation over 50,000 sq ft (add-on)" data-quote="roof documentation"><span>Over 50,000 sq ft</span></span><span class="price">by quote</span></label>
     <div class="opt"><span class="left"><label for="staging">Virtual staging<small>Digital furnishing for empty offices, available only with Essential, Complete and Premium packages. One image is included in each package; each additional image $39</small></label></span></div>
     <select id="staging" name="virtual_staging_images">
       <option value="No additional virtual staging" data-price="0" data-name="No additional virtual staging">No additional virtual staging</option>
@@ -218,7 +220,7 @@
   function recalc() {
     var pkg = form.querySelector('input[name=package]:checked');
     var pkgName = pkg ? pkg.dataset.name : '';
-    var roofOnly = pkgName === 'Roof documentation only';
+    var roofOnly = pkgName.indexOf('Roof documentation only') === 0;
     // A1: block add-ons already included in the package
     setAddon(videoBox, videoNote, videoPrice,
       pkgName === 'Complete package' || pkgName === 'Premium package' || roofOnly,
@@ -233,16 +235,10 @@
       var tourOpt = tourSel.options[tourSel.selectedIndex];
       tourPrice.textContent = tourOpt.dataset.quote ? 'by quote' : (parseInt(tourOpt.dataset.price, 10) > 0 ? '+$299' : '—');
     }
-    // A3: roof-only mode disables photo add-ons and switches roof prices
-    var roof = document.getElementById('roof');
-    if (roofOnly && roof.selectedIndex === 0) roof.selectedIndex = 1;
-    for (var i = 0; i < roof.options.length; i++) {
-      var o = roof.options[i];
-      if (o.dataset.standalonePrice) {
-        if (roofOnly) { o.dataset.price = o.dataset.standalonePrice; o.dataset.name = o.dataset.standaloneName; o.value = o.dataset.standaloneValue; o.textContent = o.dataset.standaloneLabel; }
-        else { o.dataset.price = o.dataset.addonPrice; o.dataset.name = o.dataset.addonName; o.value = o.dataset.addonValue; o.textContent = o.dataset.addonLabel; }
-      }
-    }
+    // Roof-only mode disables photo add-ons and the roof add-on lines
+    form.querySelectorAll('input[name=roof_addon]').forEach(function (el, i) {
+      if (roofOnly) { el.checked = i === 0; el.disabled = true; } else { el.disabled = false; }
+    });
     form.querySelectorAll('input[type=checkbox]').forEach(function (el) {
       if (el !== videoBox) { if (roofOnly) { el.checked = false; el.disabled = true; } else { el.disabled = false; } }
     });
@@ -257,7 +253,8 @@
     form.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked').forEach(function (el) {
       var price = parseInt(el.dataset.price, 10);
       sum += price;
-      parts.push(price > 0 ? el.dataset.name + ' ' + money(price) : el.dataset.name);
+      if (el.dataset.quote) { quotes.push(el.dataset.quote); parts.push(el.dataset.name + ' by quote'); }
+      else if (price > 0) parts.push(el.dataset.name + ' ' + money(price));
     });
     function addSelect(id, always) {
       var sel = document.getElementById(id);
@@ -269,7 +266,6 @@
     }
     addSelect('tour', false);
     addSelect('outline', false);
-    addSelect('roof', false);
     addSelect('staging', false);
     addSelect('floorplan', false);
     addSelect('travel', true);
