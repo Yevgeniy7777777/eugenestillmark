@@ -87,14 +87,19 @@
   <p class="note" style="margin-top:28px;">Edited photo previews are delivered within 24 hours of the shoot. Full-resolution files are released after payment in full. Video, virtual tours and all other add-ons are delivered within 48 hours of the shoot.</p>
 
   <h2>Build your estimate</h2>
-  <p class="note">Choose a package, add what you need, and send the request. This is an estimate — the final quote is confirmed after the address, size and access are reviewed, and an invoice is issued then.</p>
+  <p class="note">Choose a package or a standalone service, add what you need, and send the request. This is an estimate — the final quote is confirmed after the address, size and access are reviewed, and an invoice is issued then.</p>
 
   <form class="calc" id="estimate" action="https://formspree.io/f/mdeebppb" method="POST">
-    <h3>Package</h3>
+    <h3>Packages</h3>
     <label class="opt"><span class="left"><input type="radio" name="package" value="Essential — from $649" data-price="649" data-name="Essential package"><span>Essential<small>Up to 15 images + 5 aerial photos + 1 property outline + 1 virtual staging + edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$649</span></label>
     <label class="opt"><span class="left"><input type="radio" name="package" value="Complete — from $899" data-price="899" data-name="Complete package" checked><span>Complete<small>Up to 25 images + 8 aerial photos + one 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough + 1 property outline + 1 virtual staging + edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$899</span></label>
     <label class="opt"><span class="left"><input type="radio" name="package" value="Premium — from $1,499" data-price="1499" data-name="Premium package"><span>Premium<small>Up to 30 images + 8 aerial photos + one 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough + 360 tour up to 10,000 sq ft, hosting included + 1 property outline + 1 virtual staging + edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$1,499</span></label>
+    <h3>Standalone services</h3>
     <label class="opt"><span class="left"><input type="radio" name="package" value="Photography only — from $449" data-price="449" data-name="Photography only"><span>Photography only<small>Marketing photography, up to 15 edited images, no drone, edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$449</span></label>
+    <p class="note" style="margin:14px 0 4px;"><strong>Aerial / drone only</strong></p>
+    <p class="note">Separate trip. FAA Part 107.</p>
+    <label class="opt"><span class="left"><input type="radio" name="package" value="Aerial / drone only, 10 aerial photos $299" data-price="299" data-name="Aerial / drone only, 10 aerial photos"><span>10 aerial photos<small>Facade, site, parking, context</small></span></span><span class="price">$299</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="package" value="Aerial drone clip only $399" data-price="399" data-name="Aerial drone clip only"><span>Aerial drone clip<small>A standalone 30–60 second orbit and reveal file</small></span></span><span class="price">$399</span></label>
     <label class="opt"><span class="left"><input type="radio" name="package" value="Video only — from $599" data-price="599" data-name="Video only"><span>Video only<small>One 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough</small></span></span><span class="price">$599</span></label>
     <p class="note" style="margin:14px 0 4px;"><strong>360 virtual tour only</strong></p>
     <p class="note">Hosting included with no fixed term. Tour files can be transferred to the client on request.</p>
@@ -102,9 +107,8 @@
     <label class="opt"><span class="left"><input type="radio" name="package" value="360 virtual tour only, 5,000–10,000 sq ft $699" data-price="699" data-name="360 virtual tour only, 5,000–10,000 sq ft"><span>5,000–10,000 sq ft</span></span><span class="price">$699</span></label>
     <label class="opt"><span class="left"><input type="radio" name="package" value="360 virtual tour only, over 10,000 sq ft — by quote" data-price="0" data-name="360 virtual tour only, over 10,000 sq ft" data-quote="360 virtual tour"><span>Over 10,000 sq ft</span></span><span class="price">by quote</span></label>
 
-    <h3>Roof documentation</h3>
-    <p class="note">Dated roof image grid and detail shots for owners, insurance agencies, adjusters and roofing companies. Photographic documentation only — no inspection, condition diagnosis, leak detection or repair recommendations.</p>
     <p class="note" style="margin:14px 0 4px;"><strong>Roof documentation only</strong></p>
+    <p class="note">Dated roof image grid and detail shots for owners, insurance agencies, adjusters and roofing companies. Photographic documentation only — no inspection, condition diagnosis, leak detection or repair recommendations.</p>
     <label class="opt"><span class="left"><input type="radio" name="package" value="Roof documentation only, up to 10,000 sq ft $499" data-price="499" data-name="Roof documentation only, up to 10,000 sq ft"><span>Up to 10,000 sq ft</span></span><span class="price">$499</span></label>
     <label class="opt"><span class="left"><input type="radio" name="package" value="Roof documentation only, 10,000–25,000 sq ft $649" data-price="649" data-name="Roof documentation only, 10,000–25,000 sq ft"><span>10,000–25,000 sq ft</span></span><span class="price">$649</span></label>
     <label class="opt"><span class="left"><input type="radio" name="package" value="Roof documentation only, 25,000–50,000 sq ft $899" data-price="899" data-name="Roof documentation only, 25,000–50,000 sq ft"><span>25,000–50,000 sq ft</span></span><span class="price">$899</span></label>
@@ -232,6 +236,7 @@
     var roofOnly = pkgName.indexOf('Roof documentation only') === 0;
     var videoOnly = pkgName === 'Video only';
     var tourOnly = pkgName.indexOf('360 virtual tour only') === 0;
+    var aerialOnly = pkgName.indexOf('Aerial') === 0;
     // A1: block add-ons already included in the package
     setAddon(videoBox, videoNote, videoPrice,
       pkgName === 'Complete package' || pkgName === 'Premium package' || roofOnly || videoOnly,
@@ -251,19 +256,19 @@
     form.querySelectorAll('input[name=roof_addon]').forEach(function (el, i) {
       if (roofOnly) { el.checked = i === 0; el.disabled = true; } else { el.disabled = false; }
     });
-    var photoBlockedAddons = ['10 additional aerial / drone photos', 'Twilight', 'Rush delivery', '10 additional images'];
+    var photoBlockedAddons = ['10 additional aerial / drone photos', 'Aerial drone clip (separate file)', 'Twilight', 'Rush delivery', '10 additional images'];
     form.querySelectorAll('input[type=checkbox]').forEach(function (el) {
       if (el !== videoBox) {
-        var block = roofOnly || ((videoOnly || tourOnly) && photoBlockedAddons.indexOf(el.dataset.name) !== -1);
+        var block = roofOnly || ((videoOnly || tourOnly || aerialOnly) && photoBlockedAddons.indexOf(el.dataset.name) !== -1 && (aerialOnly || el.dataset.name !== 'Aerial drone clip (separate file)'));
         if (block) { el.checked = false; el.disabled = true; } else { el.disabled = false; }
       }
     });
     ['outline', 'floorplan'].forEach(function (id) {
       var sel = document.getElementById(id);
-      if (roofOnly || ((videoOnly || tourOnly) && id === 'outline')) { sel.selectedIndex = 0; sel.disabled = true; } else { sel.disabled = false; }
+      if (roofOnly || ((videoOnly || tourOnly || aerialOnly) && id === 'outline')) { sel.selectedIndex = 0; sel.disabled = true; } else { sel.disabled = false; }
     });
     var staging = document.getElementById('staging');
-    if (pkgName === 'Photography only' || roofOnly || videoOnly || tourOnly) { staging.selectedIndex = 0; staging.disabled = true; } else { staging.disabled = false; }
+    if (pkgName === 'Photography only' || roofOnly || videoOnly || tourOnly || aerialOnly) { staging.selectedIndex = 0; staging.disabled = true; } else { staging.disabled = false; }
 
     var sum = 0, parts = [], quotes = [];
     form.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked').forEach(function (el) {
