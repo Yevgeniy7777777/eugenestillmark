@@ -41,7 +41,9 @@
   .opt small { display: block; color: #333; font-size: 13px; }
   select, input[type=text], input[type=email], input[type=tel] { width: 100%; padding: 12px; margin: 6px 0 16px; background: transparent; border: 1px solid #666; border-radius: 0; color: #111; font-family: inherit; font-size: 15px; }
   label.f { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
-  .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid #111; margin-top: 24px; padding-top: 20px; }
+  .sumrow { display: flex; justify-content: space-between; align-items: baseline; margin-top: 24px; padding-top: 16px; border-top: 1px solid #999; font-size: 15px; }
+  .sumrow + .sumrow { margin-top: 0; padding-top: 8px; border-top: none; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid #111; margin-top: 16px; padding-top: 20px; }
   .total .tlabel { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
   .total .tsum { font-size: 34px; font-weight: 700; }
   .fine { font-size: 13px; line-height: 1.6; color: #333; margin-top: 16px; }
@@ -145,8 +147,10 @@
       <option value="76–100 miles +$175" data-price="175" data-name="Travel 76–100 mi">76–100 miles — +$175</option>
     </select>
 
-    <div class="total"><span class="tlabel">Estimated total</span><span class="tsum" id="total">$899</span></div>
-    <p class="fine">Estimate only. Large campuses, multifamily and multi-building properties are quoted individually.</p>
+    <div class="sumrow"><span>Subtotal</span><span id="subtotal">$899</span></div>
+    <div class="sumrow"><span>Sales tax (8.25%)</span><span id="salestax">$74.17</span></div>
+    <div class="total"><span class="tlabel">Estimated total</span><span class="tsum" id="total">$973.17</span></div>
+    <p class="fine">Sales tax estimated at the Fort Worth rate of 8.25%. Final amount confirmed on the invoice. Estimate only. Large campuses, multifamily and multi-building properties are quoted individually.</p>
 
     <h3>Your details</h3>
     <label class="f" for="name">Name</label>
@@ -157,7 +161,9 @@
     <input id="phone" name="phone" type="tel">
     <label class="f" for="address">Property address</label>
     <input id="address" name="property_address" type="text">
-    <input type="hidden" name="estimate_total" id="estimate_total" value="$899">
+    <input type="hidden" name="estimate_subtotal" id="estimate_subtotal" value="$899">
+    <input type="hidden" name="estimate_sales_tax" id="estimate_sales_tax" value="$74.17">
+    <input type="hidden" name="estimate_total" id="estimate_total" value="$973.17">
     <input type="hidden" name="estimate_details" id="estimate_details" value="">
     <input type="hidden" name="_subject" value="Pricing estimate request — eugenestillmark.com">
     <button class="btn" type="submit">Send request</button>
@@ -177,10 +183,15 @@
 <script>
 (function () {
   var form = document.getElementById('estimate');
+  var subtotalEl = document.getElementById('subtotal');
+  var taxEl = document.getElementById('salestax');
   var totalEl = document.getElementById('total');
+  var subtotalInput = document.getElementById('estimate_subtotal');
+  var taxInput = document.getElementById('estimate_sales_tax');
   var totalInput = document.getElementById('estimate_total');
   var detailsInput = document.getElementById('estimate_details');
   function money(n) { return '$' + n.toLocaleString('en-US'); }
+  function money2(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function recalc() {
     var sum = 0, parts = [];
     form.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked').forEach(function (el) {
@@ -209,9 +220,15 @@
     var opt = travel.options[travel.selectedIndex];
     sum += parseInt(opt.dataset.price, 10);
     parts.push(opt.dataset.name + ' ' + money(parseInt(opt.dataset.price, 10)));
-    totalEl.textContent = money(sum);
-    totalInput.value = money(sum);
-    detailsInput.value = parts.join('; ') + ' = ' + money(sum) + ' (estimate)';
+    var tax = Math.round(sum * 0.0825 * 100) / 100;
+    var total = Math.round((sum + tax) * 100) / 100;
+    subtotalEl.textContent = money(sum);
+    taxEl.textContent = money2(tax);
+    totalEl.textContent = money2(total);
+    subtotalInput.value = money(sum);
+    taxInput.value = money2(tax);
+    totalInput.value = money2(total);
+    detailsInput.value = parts.join('; ') + '; Subtotal ' + money(sum) + '; Sales tax (8.25%) ' + money2(tax) + '; Estimated total ' + money2(total) + ' (estimate)';
   }
   form.addEventListener('change', recalc);
   recalc();
