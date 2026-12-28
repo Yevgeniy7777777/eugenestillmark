@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Book a Commercial Real Estate Photo Shoot — Dallas–Fort Worth | Eugene Stillmark</title>
-<meta name="keywords" content="commercial real estate photographer Fort Worth, commercial real estate photographer Dallas, architectural photographer Dallas Fort Worth, drone photographer DFW, commercial real estate photography Weatherford, commercial real estate photography Denton, commercial real estate photography Lewisville, commercial real estate photography Frisco, commercial real estate photography McKinney, commercial real estate photography Allen, commercial real estate photography Garland, commercial real estate photography Mesquite, commercial real estate photography Grand Prairie, commercial real estate photography Carrollton, commercial real estate photography Grapevine, commercial real estate photography Southlake, commercial real estate photography Keller, commercial real estate photography Mansfield, commercial real estate photography Burleson, commercial real estate photography Aledo, commercial real estate photography Azle, commercial real estate photography Saginaw, commercial real estate photography Haslet, commercial real estate photography Roanoke, commercial real estate photography Flower Mound, commercial real estate photography Coppell, commercial real estate photography Addison, commercial real estate photography Las Colinas, commercial real estate photography Plano, commercial real estate photography Richardson, commercial real estate photography Bedford, commercial real estate photography Arlington, commercial real estate photography Irving">
-<meta name="description" content="Book a commercial real estate, architectural or drone photo shoot in Fort Worth, Dallas, Weatherford, Denton, Lewisville, Frisco, McKinney, Arlington, Plano and Irving and the Dallas–Fort Worth area. Quotes within one business day.">
+<meta name="description" content="Book commercial real estate photography in Dallas–Fort Worth: packages, drone, video, 360 tours, floor plans and roofs. Quote within one business day.">
 <link rel="canonical" href="https://eugenestillmark.com/book.html">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Book a Commercial Real Estate Photo Shoot — Dallas–Fort Worth | Eugene Stillmark">
-<meta property="og:description" content="Book a commercial real estate, architectural or drone photo shoot in Fort Worth, Dallas, Weatherford, Denton, Lewisville, Frisco, McKinney, Arlington, Plano and Irving and the Dallas–Fort Worth area. Quotes within one business day.">
+<meta property="og:description" content="Book commercial real estate photography in Dallas–Fort Worth: packages, drone, video, 360 tours, floor plans and roofs. Quote within one business day.">
 <meta property="og:url" content="https://eugenestillmark.com/book.html">
 <meta property="og:image" content="https://eugenestillmark.com/hero.jpg">
 <style>
@@ -32,16 +31,19 @@
   button:hover { background: #111; color: #b8b8b8; }
   #status { margin-top: 24px; font-size: 16px; }
   footer { padding: 28px 48px; font-size: 12px; letter-spacing: 1px; }
-  @media (max-width: 600px) { header, main, footer { padding-left: 24px; padding-right: 24px; } h1 { font-size: 28px; } }
+  @media (max-width: 600px) { header, main, footer { padding-left: 24px; padding-right: 24px; } header { flex-direction: column; gap: 12px; } nav a { margin: 0 8px; font-size: 11px; } h1 { font-size: 28px; } }
 </style>
 </head>
 <body>
 <header>
   <a class="logo" href="index.html">Eugene Stillmark</a>
   <nav>
-    <a href="index.html">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="services.html">Services</a>
     <a href="pricing.html">Pricing</a>
-    <a href="mailto:info@eugenestillmark.com">Contact</a>
+    <a href="credentials.html">Credentials</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
   </nav>
 </header>
 <main>
@@ -49,19 +51,19 @@
   <p class="intro">Tell us about the property in Dallas–Fort Worth or surrounding cities. You will receive a quote and available dates within one business day.</p>
   <form id="booking" action="https://formspree.io/f/mdeebppb" method="POST">
     <label for="name">Name</label>
-    <input id="name" name="name" type="text" required>
+    <input id="name" name="name" type="text" autocomplete="name" required>
 
     <label for="company">Company</label>
-    <input id="company" name="company" type="text">
+    <input id="company" name="company" type="text" autocomplete="organization">
 
     <label for="email">Email</label>
-    <input id="email" name="email" type="email" required>
+    <input id="email" name="email" type="email" autocomplete="email" required>
 
     <label for="phone">Phone</label>
-    <input id="phone" name="phone" type="tel">
+    <input id="phone" name="phone" type="tel" autocomplete="tel">
 
     <label for="address">Property address</label>
-    <input id="address" name="property_address" type="text" required>
+    <input id="address" name="property_address" type="text" autocomplete="street-address" required>
 
     <label for="type">Property type</label>
     <select id="type" name="property_type">
@@ -69,25 +71,36 @@
       <option>Industrial / Warehouse</option>
       <option>Retail</option>
       <option>Restaurant / Hospitality</option>
+      <option>Multifamily</option>
+      <option>Medical</option>
+      <option>Mixed-use</option>
+      <option>Land</option>
       <option>Other</option>
     </select>
 
     <label for="sqft">Approximate size (sq ft)</label>
     <input id="sqft" name="square_feet" type="number" min="0" placeholder="e.g. 8,000">
 
-    <label>Services</label>
+    <label>Package</label>
     <div class="checks">
-      <label><input type="checkbox" name="services" value="Exterior photography"> Exterior</label>
-      <label><input type="checkbox" name="services" value="Interior photography"> Interior</label>
-      <label><input type="checkbox" name="services" value="Drone / Aerial"> Drone / Aerial</label>
-      <label><input type="checkbox" name="services" value="Roof documentation"> Roof documentation</label>
+      <label><input type="radio" name="package" value="Essential"> Essential</label>
+      <label><input type="radio" name="package" value="Complete"> Complete</label>
+      <label><input type="radio" name="package" value="Premium"> Premium</label>
+      <label><input type="radio" name="package" value="Photography only"> Photography only</label>
+      <label><input type="radio" name="package" value="Roof documentation only"> Roof documentation only</label>
+      <label><input type="radio" name="package" value="Not sure — recommend a package"> Not sure — recommend a package</label>
     </div>
 
-    <label for="ground">Ground photos needed (approx.)</label>
-    <input id="ground" name="ground_photos" type="number" min="0" placeholder="e.g. 15">
-
-    <label for="aerial">Aerial photos needed (approx.)</label>
-    <input id="aerial" name="aerial_photos" type="number" min="0" placeholder="e.g. 5">
+    <label>Add-ons</label>
+    <div class="checks">
+      <label><input type="checkbox" name="addons" value="Property video"> Property video</label>
+      <label><input type="checkbox" name="addons" value="360 virtual tour"> 360 virtual tour</label>
+      <label><input type="checkbox" name="addons" value="Floor plan"> Floor plan</label>
+      <label><input type="checkbox" name="addons" value="Twilight"> Twilight</label>
+      <label><input type="checkbox" name="addons" value="Property outline"> Property outline</label>
+      <label><input type="checkbox" name="addons" value="Virtual staging"> Virtual staging</label>
+      <label><input type="checkbox" name="addons" value="Roof documentation"> Roof documentation</label>
+    </div>
 
     <label for="use">Intended use</label>
     <select id="use" name="intended_use">
@@ -103,17 +116,22 @@
     <label for="notes">Notes</label>
     <textarea id="notes" name="notes"></textarea>
 
+    <p style="margin-top:24px;font-size:14px;">We reply within one business day. See <a href="privacy.html" style="color:#000;">Privacy</a>.</p>
     <button type="submit">Send request</button>
     <p id="status"></p>
     <p style="margin-top:24px;font-size:14px;">Need a faster reply? Text <a href="sms:+16823941344" style="color:#000;text-underline-offset:4px;">(682) 394-1344</a></p>
   </form>
 </main>
-<footer>© ES Photography LLC · Dallas–Fort Worth, Texas · info@eugenestillmark.com · (682) 394-1344</footer>
+<footer>© ES Photography LLC · Dallas–Fort Worth, Texas · <a href="tel:+16823941344" style="color:#333;">(682) 394-1344</a> · <a href="mailto:info@eugenestillmark.com" style="color:#333;">info@eugenestillmark.com</a> <a href="prep.html" style="color:#333;margin-left:16px;">Shoot Prep</a> <a href="terms.html" style="color:#333;margin-left:16px;">Terms</a> <a href="privacy.html" style="color:#333;margin-left:16px;">Privacy</a> <a href="pay.html" style="color:#333;margin-left:16px;">Payment</a></footer>
 <script>
   const form = document.getElementById('booking');
   const status = document.getElementById('status');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!form.querySelector('input[name=package]:checked') && !form.querySelector('input[name=addons]:checked')) {
+      status.textContent = 'Please choose a package or at least one add-on.';
+      return;
+    }
     status.textContent = 'Sending…';
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });

@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Commercial Real Estate Photography Portfolio — Dallas–Fort Worth | Eugene Stillmark</title>
-<meta name="keywords" content="commercial real estate photographer Fort Worth, commercial real estate photographer Dallas, architectural photographer Dallas Fort Worth, drone photographer DFW, commercial real estate photography Weatherford, commercial real estate photography Denton, commercial real estate photography Lewisville, commercial real estate photography Frisco, commercial real estate photography McKinney, commercial real estate photography Allen, commercial real estate photography Garland, commercial real estate photography Mesquite, commercial real estate photography Grand Prairie, commercial real estate photography Carrollton, commercial real estate photography Grapevine, commercial real estate photography Southlake, commercial real estate photography Keller, commercial real estate photography Mansfield, commercial real estate photography Burleson, commercial real estate photography Aledo, commercial real estate photography Azle, commercial real estate photography Saginaw, commercial real estate photography Haslet, commercial real estate photography Roanoke, commercial real estate photography Flower Mound, commercial real estate photography Coppell, commercial real estate photography Addison, commercial real estate photography Las Colinas, commercial real estate photography Plano, commercial real estate photography Richardson, commercial real estate photography Bedford, commercial real estate photography Arlington, commercial real estate photography Irving">
-<meta name="description" content="Portfolio of commercial real estate, architectural, interior and aerial photography in Dallas–Fort Worth, including Fort Worth, Dallas, Weatherford, Denton, Lewisville, Frisco, McKinney, Arlington, Plano and Irving, Texas.">
+<meta name="description" content="Commercial real estate photography portfolio in Dallas–Fort Worth: office interiors, meeting rooms, retail, restaurant and historic exteriors.">
 <link rel="canonical" href="https://eugenestillmark.com/portfolio.html">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Commercial Real Estate Photography Portfolio — Dallas–Fort Worth | Eugene Stillmark">
-<meta property="og:description" content="Portfolio of commercial real estate, architectural, interior and aerial photography in Dallas–Fort Worth, including Fort Worth, Dallas, Weatherford, Denton, Lewisville, Frisco, McKinney, Arlington, Plano and Irving, Texas.">
+<meta property="og:description" content="Commercial real estate photography portfolio in Dallas–Fort Worth: office interiors, meeting rooms, retail, restaurant and historic exteriors.">
 <meta property="og:url" content="https://eugenestillmark.com/portfolio.html">
 <meta property="og:image" content="https://eugenestillmark.com/hero.jpg">
 <style>
@@ -24,11 +23,16 @@
   h1 { font-size: 36px; font-weight: 700; letter-spacing: -1px; margin-bottom: 16px; }
   .intro { font-size: 16px; line-height: 1.6; max-width: 760px; margin-bottom: 32px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid figure { margin: 0; }
   .grid a { display: block; aspect-ratio: 3 / 2; overflow: hidden; }
+  .grid figcaption { padding: 10px 2px 4px; font-size: 13px; letter-spacing: 1px; color: #222; }
   .grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .3s; }
   .grid img:hover { opacity: .85; }
   .lightbox { position: fixed; inset: 0; background: rgba(20,20,20,.95); display: none; align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; }
-  .lightbox img { max-width: 94vw; max-height: 92vh; }
+  .lightbox { flex-direction: column; gap: 14px; }
+  .lightbox img { max-width: 94vw; max-height: 84vh; }
+  .lightbox figcaption { color: #eee; font-size: 14px; letter-spacing: 1px; }
+  .lightbox .close { position: absolute; top: 18px; right: 22px; background: transparent; border: 1px solid #eee; color: #eee; padding: 10px 18px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: inherit; }
   .lightbox.open { display: flex; }
   .btn { display: inline-block; margin-top: 48px; padding: 16px 40px; background: transparent; border: 2px solid #111; border-radius: 0; color: #111; text-decoration: none; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; }
   .btn:hover { background: #111; color: #b8b8b8; }
@@ -47,44 +51,46 @@
     <a href="credentials.html">Credentials</a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
-    <a href="pay.html">Payment</a>
   </nav>
 </header>
 <main>
   <h1>Portfolio</h1>
   <p class="intro">Commercial real estate and architectural photography from Dallas–Fort Worth — office interiors, meeting rooms, retail and restaurant exteriors, and historic properties across Dallas–Fort Worth and surrounding cities.</p>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid">
+    <figure><a href="01.jpg"><img src="01.jpg" alt="Modern commercial office interior with teal accent wall, Dallas–Fort Worth" loading="lazy"></a><figcaption>Office interior — Dallas–Fort Worth</figcaption></figure>
+    <figure><a href="02.jpg"><img src="02.jpg" alt="Glass-walled meeting room in a commercial office, Dallas–Fort Worth" loading="lazy"></a><figcaption>Meeting room — Dallas–Fort Worth</figcaption></figure>
+    <figure><a href="03.jpg"><img src="03.jpg" alt="Conference room with oval table in a Dallas–Fort Worth office building" loading="lazy"></a><figcaption>Conference room — Dallas–Fort Worth</figcaption></figure>
+    <figure><a href="04.jpg"><img src="04.jpg" alt="Vinnie's Bar &amp; Grill brick restaurant exterior" loading="lazy"></a><figcaption>Restaurant exterior — Dallas–Fort Worth</figcaption></figure>
+    <figure><a href="05.jpg"><img src="05.jpg" alt="Keller House historic home exterior in golden light, Keller, Texas" loading="lazy"></a><figcaption>Historic property exterior — Keller</figcaption></figure>
+    <figure><a href="06.jpg"><img src="06.jpg" alt="Commercial building atrium with wooden tree installation, Dallas–Fort Worth" loading="lazy"></a><figcaption>Commercial atrium — Dallas–Fort Worth</figcaption></figure>
+  </div>
   <a class="btn" href="book.html">Book a shoot</a>
 </main>
-<div class="lightbox" id="lightbox"><img id="big" alt=""></div>
-<footer>© ES Photography LLC · Dallas–Fort Worth, Texas</footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio photo"><button class="close" id="lightbox-close" type="button">Close</button><img id="big" alt=""><figcaption id="big-caption"></figcaption></div>
+<footer>© ES Photography LLC · Dallas–Fort Worth, Texas · <a href="tel:+16823941344" style="color:#333;">(682) 394-1344</a> · <a href="mailto:info@eugenestillmark.com" style="color:#333;">info@eugenestillmark.com</a> <a href="prep.html" style="color:#333;margin-left:16px;">Shoot Prep</a> <a href="terms.html" style="color:#333;margin-left:16px;">Terms</a> <a href="privacy.html" style="color:#333;margin-left:16px;">Privacy</a> <a href="pay.html" style="color:#333;margin-left:16px;">Payment</a></footer>
 <script>
-  const grid = document.getElementById('grid');
   const lightbox = document.getElementById('lightbox');
   const big = document.getElementById('big');
-  const alts = {
-    '01.jpg': 'Modern commercial office interior with teal accent wall, Dallas–Fort Worth',
-    '02.jpg': 'Glass-walled meeting room in a commercial office, Dallas–Fort Worth',
-    '03.jpg': 'Conference room with oval table in a Dallas–Fort Worth office building',
-    '04.jpg': "Vinnie's Bar & Grill brick restaurant exterior",
-    '05.jpg': 'Keller House historic home exterior in golden light, Keller, Texas',
-    '06.jpg': 'Commercial building atrium with wooden tree installation'
-  };
-  for (let i = 1; i <= 12; i++) {
-    const name = String(i).padStart(2, '0') + '.jpg';
-    const link = document.createElement('a');
-    link.href = name;
-    const img = document.createElement('img');
-    img.src = name;
-    img.alt = alts[name] || 'Commercial real estate photography in Dallas–Fort Worth, Texas';
-    img.loading = 'lazy';
-    img.onerror = () => link.remove();
-    link.appendChild(img);
-    link.addEventListener('click', (e) => { e.preventDefault(); big.src = name; lightbox.classList.add('open'); });
-    grid.appendChild(link);
-  }
-  lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+  const caption = document.getElementById('big-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+  let lastFocus = null;
+  function closeLightbox() { lightbox.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
+  document.querySelectorAll('.grid figure').forEach((fig) => {
+    const link = fig.querySelector('a');
+    const img = fig.querySelector('img');
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      lastFocus = link;
+      big.src = link.getAttribute('href');
+      big.alt = img.alt;
+      caption.textContent = fig.querySelector('figcaption').textContent;
+      lightbox.classList.add('open');
+      closeBtn.focus();
+    });
+  });
+  closeBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 </script>
 </body>
 </html>
