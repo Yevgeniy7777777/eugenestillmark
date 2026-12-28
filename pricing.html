@@ -142,15 +142,15 @@
       <option value="360 virtual tour, over 10,000 sq ft — by quote" data-price="0" data-name="360 virtual tour over 10,000 sq ft" data-quote="360 virtual tour">Over 10,000 sq ft — by quote</option>
     </select>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Twilight +$199" data-price="199" data-name="Twilight"><span>Twilight<small>Return at dusk, 3–5 images with all lights on</small></span></span><span class="price">+$199</span></label>
-    <div class="opt"><span class="left"><label for="staging">Virtual staging<small>Digital furnishing for empty offices, available only with Essential, Complete and Premium packages. One image is included in each package; each additional image $39</small></label></span></div>
+    <div class="opt"><span class="left"><label for="staging">Virtual staging<small>Digital furnishing for empty spaces. One image included in Essential, Complete and Premium; each additional image $39</small></label></span></div>
     <select id="staging" name="virtual_staging_images">
-      <option value="No additional virtual staging" data-price="0" data-name="No additional virtual staging">No additional virtual staging</option>
-      <option value="Additional virtual staging, 1 image +$39" data-price="39" data-name="Additional virtual staging, 1 image">1 image — +$39</option>
-      <option value="Additional virtual staging, 2 images +$78" data-price="78" data-name="Additional virtual staging, 2 images">2 images — +$78</option>
-      <option value="Additional virtual staging, 3 images +$117" data-price="117" data-name="Additional virtual staging, 3 images">3 images — +$117</option>
-      <option value="Additional virtual staging, 4 images +$156" data-price="156" data-name="Additional virtual staging, 4 images">4 images — +$156</option>
-      <option value="Additional virtual staging, 5 images +$195" data-price="195" data-name="Additional virtual staging, 5 images">5 images — +$195</option>
-      <option value="Additional virtual staging, 10 images +$390" data-price="390" data-name="Additional virtual staging, 10 images">10 images — +$390</option>
+      <option value="No additional virtual staging" data-qty="0" data-price="0" data-name="No additional virtual staging">No additional virtual staging</option>
+      <option value="Additional virtual staging, 1 image +$39" data-qty="1" data-price="39" data-name="Additional virtual staging, 1 image">1 image — +$39</option>
+      <option value="Additional virtual staging, 2 images +$78" data-qty="2" data-price="78" data-name="Additional virtual staging, 2 images">2 images — +$78</option>
+      <option value="Additional virtual staging, 3 images +$117" data-qty="3" data-price="117" data-name="Additional virtual staging, 3 images">3 images — +$117</option>
+      <option value="Additional virtual staging, 4 images +$156" data-qty="4" data-price="156" data-name="Additional virtual staging, 4 images">4 images — +$156</option>
+      <option value="Additional virtual staging, 5 images +$195" data-qty="5" data-price="195" data-name="Additional virtual staging, 5 images">5 images — +$195</option>
+      <option value="Additional virtual staging, 10 images +$390" data-qty="10" data-price="390" data-name="Additional virtual staging, 10 images">10 images — +$390</option>
     </select>
     <div class="opt"><span class="left"><label for="floorplan">Floor plan<small>Marketing floor plan (Cubicasa), add-on during a shoot: $149 up to 5,000 sq ft; larger spaces priced by size. Dimensions are approximate.</small></label></span></div>
     <select id="floorplan" name="floor_plan">
@@ -268,7 +268,23 @@
       if (roofOnly || ((videoOnly || tourOnly || aerialOnly) && id === 'outline')) { sel.selectedIndex = 0; sel.disabled = true; } else { sel.disabled = false; }
     });
     var staging = document.getElementById('staging');
-    if (pkgName === 'Photography only' || roofOnly || videoOnly || tourOnly || aerialOnly) { staging.selectedIndex = 0; staging.disabled = true; } else { staging.disabled = false; }
+    var stagingIncluded = pkgName === 'Essential package' || pkgName === 'Complete package' || pkgName === 'Premium package';
+    Array.prototype.forEach.call(staging.options, function (opt) {
+      var qty = parseInt(opt.dataset.qty, 10);
+      var price = parseInt(opt.dataset.price, 10);
+      if (qty === 0) {
+        opt.textContent = stagingIncluded ? 'No additional virtual staging' : 'No virtual staging';
+        opt.value = stagingIncluded ? 'No additional virtual staging' : 'No virtual staging';
+        opt.dataset.name = opt.value;
+      } else {
+        var noun = qty === 1 ? 'image' : 'images';
+        var label = stagingIncluded ? qty + ' additional ' + noun : qty + ' ' + noun;
+        opt.textContent = label + ' — +$' + price;
+        opt.value = (stagingIncluded ? 'Additional virtual staging, ' : 'Virtual staging, ') + qty + ' ' + noun + ' +$' + price;
+        opt.dataset.name = (stagingIncluded ? 'Additional virtual staging, ' : 'Virtual staging, ') + qty + ' ' + noun;
+      }
+    });
+    if (roofOnly || videoOnly || tourOnly || aerialOnly) { staging.selectedIndex = 0; staging.disabled = true; } else { staging.disabled = false; }
 
     var sum = 0, parts = [], quotes = [];
     form.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked').forEach(function (el) {
