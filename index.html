@@ -25,11 +25,9 @@
      so every word stays readable. Lots of air; one small photograph
      tucked into the lower right corner. */
   .intro { padding: 176px 48px 118px; display: grid; grid-template-columns: minmax(0, 1fr) min(655px, 50vw); column-gap: 48px; align-items: start; }
-.intro-text { display: flex; flex-direction: column; align-self: stretch; padding-bottom: 0; }
-.intro-area { margin-top: auto; }
-.intro-area p { font-size: 16px; line-height: 1.7; margin-bottom: 14px; }
-.intro-area p:last-child { margin-bottom: 0; }
-  .intro .place { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 28px; }
+.intro-text { display: flex; flex-direction: column; align-self: stretch; }
+.intro-text .btn { margin-top: auto; align-self: flex-start; }
+  .intro .place { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; margin-top: 26px; margin-bottom: 0; }
   .intro h1 { font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: clamp(40px, 5vw, 68px); font-weight: 300; letter-spacing: -0.5px; line-height: 1.08; }
   .btn { display: inline-block; margin-top: 44px; padding: 16px 40px; background: transparent; border: 2px solid #111; border-radius: 0; color: #111; text-decoration: none; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; width: fit-content; }
   .btn:hover { background: #111; color: #b8b8b8; }
@@ -39,9 +37,9 @@
   .photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
   .photo figcaption { position: absolute; top: 100%; left: 0; right: 0; margin-top: 14px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #333; text-align: right; }
 
-  
+  .area { padding: 88px 48px 96px; max-width: 860px; }
   .area h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 16px; }
-  
+  .area p { font-size: 16px; line-height: 1.7; margin-bottom: 14px; }
 
   footer { padding: 32px 48px; font-size: 12px; letter-spacing: 1px; color: #333; border-top: 1px solid #888; line-height: 1.8; }
   .links { margin-top: 8px; }
@@ -52,11 +50,11 @@
     nav a { margin: 0 8px; font-size: 11px; } nav { text-align: center; }
     .intro-text { text-align: center; }
     .intro { padding: 168px 20px 96px; grid-template-columns: 1fr; }
-    .intro-area { margin-top: 36px; }
+    .intro-text .btn { margin-top: 36px; align-self: center; }
     .intro h1 { font-size: 38px; letter-spacing: 0; }
     .photo { width: min(420px, 78%); justify-self: center; margin-top: 48px; }
     .photo figcaption { text-align: center; }
-    
+    .area { padding: 64px 20px 72px; }
     footer { padding: 24px 20px; }
   }
 </style>
@@ -95,18 +93,19 @@
 
 <section class="intro">
   <div class="intro-text">
-    <p class="place">Dallas–Fort Worth, Texas</p>
     <h1>Architectural &amp; Commercial Real Estate Photography</h1>
+    <p class="place">Dallas–Fort Worth, Texas</p>
     <a class="btn" href="book.html">Book a shoot</a>
-    <div class="intro-area">
-      <p>Exteriors, interiors and FAA Part 107 drone photography — one consistent set of images to market the property, with edited photo previews within 24 hours of the shoot.</p>
-      <p>Photo, drone, 60-second video, 360 tours, floor plans and roof documentation. Packages from $649.</p>
-    </div>
   </div>
   <figure class="photo">
     <img src="06.jpg" alt="Commercial building atrium photographed in Amsterdam, Netherlands">
     <figcaption>Atrium — Amsterdam, Netherlands</figcaption>
   </figure>
+</section>
+
+<section class="area">
+  <p>Exteriors, interiors and FAA Part 107 drone photography — one consistent set of images to market the property, with edited photo previews within 24 hours of the shoot.</p>
+  <p>Photo, drone, 60-second video, 360 tours, floor plans and roof documentation. Packages from $649.</p>
 </section>
 
 <footer>© ES Photography LLC · Dallas–Fort Worth, Texas · <a href="tel:+16823941344" style="color:#333;">(682) 394-1344</a> · <a href="mailto:info@eugenestillmark.com" style="color:#333;">info@eugenestillmark.com</a> <a href="prep.html" style="color:#333;margin-left:16px;">Shoot Prep</a> <a href="terms.html" style="color:#333;margin-left:16px;">Terms</a> <a href="privacy.html" style="color:#333;margin-left:16px;">Privacy</a> <a href="pay.html" style="color:#333;margin-left:16px;">Payment</a></footer>
