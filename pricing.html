@@ -150,8 +150,26 @@
       <option value="360 virtual tour, 5,000–10,000 sq ft +$499" data-price="499" data-name="360 virtual tour 5,000–10,000 sq ft">5,000–10,000 sq ft — +$499</option>
       <option value="360 virtual tour, over 10,000 sq ft — by quote" data-price="0" data-name="360 virtual tour over 10,000 sq ft" data-quote="360 virtual tour">Over 10,000 sq ft — by quote</option>
     </select>
-    <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Virtual twilight +$35" data-price="35" data-name="Virtual twilight"><span>Virtual twilight<small>Daytime exterior converted to a dusk look, per image</small></span></span><span class="price">+$35</span></label>
-    <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Item removal +$20" data-price="20" data-name="Item removal"><span>Item removal<small>Cars, trash bins, dumpsters and other unwanted objects removed from a photo, per image</small></span></span><span class="price">+$20</span></label>
+    <div class="opt"><span class="left"><label for="twilight">Virtual twilight<small>Daytime exterior converted to a dusk look, per image</small></label></span></div>
+    <select id="twilight" name="virtual_twilight">
+      <option value="No virtual twilight" data-price="0" data-name="No virtual twilight">No virtual twilight</option>
+      <option value="Virtual twilight, 1 image +$35" data-price="35" data-name="Virtual twilight, 1 image">1 image — +$35</option>
+      <option value="Virtual twilight, 2 images +$70" data-price="70" data-name="Virtual twilight, 2 images">2 images — +$70</option>
+      <option value="Virtual twilight, 3 images +$105" data-price="105" data-name="Virtual twilight, 3 images">3 images — +$105</option>
+      <option value="Virtual twilight, 4 images +$140" data-price="140" data-name="Virtual twilight, 4 images">4 images — +$140</option>
+      <option value="Virtual twilight, 5 images +$175" data-price="175" data-name="Virtual twilight, 5 images">5 images — +$175</option>
+      <option value="Virtual twilight, 10 images +$350" data-price="350" data-name="Virtual twilight, 10 images">10 images — +$350</option>
+    </select>
+    <div class="opt"><span class="left"><label for="itemremoval">Item removal<small>Cars, trash bins, dumpsters and other unwanted objects removed from a photo, per image</small></label></span></div>
+    <select id="itemremoval" name="item_removal">
+      <option value="No item removal" data-price="0" data-name="No item removal">No item removal</option>
+      <option value="Item removal, 1 image +$20" data-price="20" data-name="Item removal, 1 image">1 image — +$20</option>
+      <option value="Item removal, 2 images +$40" data-price="40" data-name="Item removal, 2 images">2 images — +$40</option>
+      <option value="Item removal, 3 images +$60" data-price="60" data-name="Item removal, 3 images">3 images — +$60</option>
+      <option value="Item removal, 4 images +$80" data-price="80" data-name="Item removal, 4 images">4 images — +$80</option>
+      <option value="Item removal, 5 images +$100" data-price="100" data-name="Item removal, 5 images">5 images — +$100</option>
+      <option value="Item removal, 10 images +$200" data-price="200" data-name="Item removal, 10 images">10 images — +$200</option>
+    </select>
     <div class="opt"><span class="left"><label for="staging">Virtual staging<small>Digital furnishing for empty spaces. One image included in Essential, Complete and Premium; each additional image $39</small></label></span></div>
     <select id="staging" name="virtual_staging_images">
       <option value="No additional virtual staging" data-qty="0" data-price="0" data-name="No additional virtual staging">No additional virtual staging</option>
@@ -170,6 +188,15 @@
     </select>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Rush delivery +$149" data-price="149" data-name="Rush delivery"><span>Rush delivery<small>Edited previews by 10 PM on the shoot day; full-resolution files released after payment in full</small></span></span><span class="price">+$149</span></label>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="10 additional images +$150" data-price="150" data-name="10 additional images"><span>10 additional images<small>Bundle price, $15 per image, beyond the package count. Single additional images $25 each</small></span></span><span class="price">+$150</span></label>
+    <div class="opt"><span class="left"><label for="singleimages">Additional images, single<small>Single additional images beyond the package count, $25 each. For 10 or more, the bundle above is cheaper per image</small></label></span></div>
+    <select id="singleimages" name="additional_single_images">
+      <option value="No additional single images" data-price="0" data-name="No additional single images">No additional single images</option>
+      <option value="1 additional image +$25" data-price="25" data-name="1 additional image">1 image — +$25</option>
+      <option value="2 additional images +$50" data-price="50" data-name="2 additional images">2 images — +$50</option>
+      <option value="3 additional images +$75" data-price="75" data-name="3 additional images">3 images — +$75</option>
+      <option value="4 additional images +$100" data-price="100" data-name="4 additional images">4 images — +$100</option>
+      <option value="5 additional images +$125" data-price="125" data-name="5 additional images">5 images — +$125</option>
+    </select>
 
     </div>
     <div class="calc-box">
@@ -266,9 +293,9 @@
   var TOUR_NOTE = 'Hosting included';
   function money(n) { return '$' + n.toLocaleString('en-US'); }
   function money2(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  function setAddon(box, note, price, included, includedText, normalNote, normalPrice) {
-    if (included) { box.checked = false; box.disabled = true; note.textContent = includedText; price.textContent = includedText === normalNote ? normalPrice : 'Included'; }
-    else { box.disabled = false; note.textContent = normalNote; price.textContent = normalPrice; }
+  function setAddon(box, note, price, blocked, blockedNote, blockedPrice) {
+    if (blocked) { box.checked = false; box.disabled = true; note.textContent = blockedNote; price.textContent = blockedPrice; }
+    else { box.disabled = false; note.textContent = VIDEO_NOTE; price.textContent = '+$499'; }
   }
   function recalc() {
     var pkg = form.querySelector('input[name=package]:checked');
@@ -277,11 +304,14 @@
     var videoOnly = pkgName === 'Video only';
     var tourOnly = pkgName.indexOf('360 virtual tour only') === 0;
     var aerialOnly = pkgName.indexOf('Aerial') === 0;
-    // A1: block add-ons already included in the package
-    setAddon(videoBox, videoNote, videoPrice,
-      pkgName === 'Complete package' || pkgName === 'Premium package' || roofOnly || videoOnly,
-      roofOnly ? 'Not available with Roof documentation only' : VIDEO_NOTE,
-      VIDEO_NOTE, '+$499');
+    // A1: video add-on state — included in Complete/Premium, is itself the Video only package, or unavailable with Roof only
+    var videoBlocked = pkgName === 'Complete package' || pkgName === 'Premium package' || roofOnly || videoOnly;
+    var videoStateNote = VIDEO_NOTE, videoStatePrice = '+$499';
+    if (roofOnly) { videoStateNote = 'Not available with Roof documentation only'; videoStatePrice = '—'; }
+    else if (pkgName === 'Complete package') { videoStateNote = 'Included in the Complete package'; videoStatePrice = 'Included'; }
+    else if (pkgName === 'Premium package') { videoStateNote = 'Included in the Premium package'; videoStatePrice = 'Included'; }
+    else if (videoOnly) { videoStateNote = 'Included in the Video only package'; videoStatePrice = 'Included'; }
+    setAddon(videoBox, videoNote, videoPrice, videoBlocked, videoStateNote, videoStatePrice);
     if (pkgName === 'Premium package' || roofOnly || tourOnly) {
       tourSel.selectedIndex = 0; tourSel.disabled = true;
       tourNote.textContent = roofOnly ? 'Not available with Roof documentation only' : (tourOnly ? 'Not available with 360 virtual tour only' : 'Included in Premium up to 10,000 sq ft');
@@ -296,7 +326,7 @@
     form.querySelectorAll('input[name=roof_addon]').forEach(function (el, i) {
       if (roofOnly) { el.checked = i === 0; el.disabled = true; } else { el.disabled = false; }
     });
-    var photoBlockedAddons = ['10 additional aerial / drone photos', 'Aerial drone clip (separate file)', 'Virtual twilight', 'Item removal', 'Rush delivery', '10 additional images'];
+    var photoBlockedAddons = ['10 additional aerial / drone photos', 'Aerial drone clip (separate file)', 'Rush delivery', '10 additional images'];
     form.querySelectorAll('input[type=checkbox]').forEach(function (el) {
       if (el !== videoBox) {
         var block = roofOnly || ((videoOnly || tourOnly || aerialOnly) && photoBlockedAddons.indexOf(el.dataset.name) !== -1 && (aerialOnly || el.dataset.name !== 'Aerial drone clip (separate file)'));
@@ -306,6 +336,10 @@
     ['outline', 'floorplan'].forEach(function (id) {
       var sel = document.getElementById(id);
       if (roofOnly || ((videoOnly || tourOnly || aerialOnly) && id === 'outline')) { sel.selectedIndex = 0; sel.disabled = true; } else { sel.disabled = false; }
+    });
+    ['twilight', 'itemremoval', 'singleimages'].forEach(function (id) {
+      var sel = document.getElementById(id);
+      if (roofOnly || videoOnly || tourOnly || aerialOnly) { sel.selectedIndex = 0; sel.disabled = true; } else { sel.disabled = false; }
     });
     var staging = document.getElementById('staging');
     var stagingIncluded = pkgName === 'Essential package' || pkgName === 'Complete package' || pkgName === 'Premium package';
@@ -345,6 +379,9 @@
     addSelect('outline', false);
     addSelect('staging', false);
     addSelect('floorplan', false);
+    addSelect('twilight', false);
+    addSelect('itemremoval', false);
+    addSelect('singleimages', false);
     addSelect('travel', true);
     var tax = Math.round(sum * 0.0825 * 100) / 100;
     var total = Math.round((sum + tax) * 100) / 100;
