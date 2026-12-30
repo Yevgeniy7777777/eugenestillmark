@@ -59,6 +59,7 @@
   <nav>
     <a href="portfolio.html">Portfolio</a>
     <a href="services.html">Services</a>
+    <a href="roofs.html">Roofs</a>
     <a href="pricing.html">Pricing</a>
     <a href="credentials.html">Credentials</a>
     <a href="about.html">About</a>
@@ -87,7 +88,8 @@
     <p class="note">Photography up to 30 images, 8 aerial photos, one 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough, a 360 virtual tour (up to 10,000 sq ft, hosting included), one property outline image, one virtual staging image, and edited photo previews within 24 hours of the shoot.</p>
   </div>
 
-  <p class="note" style="margin-top:28px;">Edited photo previews are delivered within 24 hours of the shoot. Full-resolution files are released after payment in full. Video, virtual tours and all other add-ons are delivered within 48 hours of the shoot.</p>
+  <p class="note" style="margin-top:28px;">No deposit. You pay in full only after you have seen the edited previews.</p>
+  <p class="note" style="margin-top:12px;">Edited photo previews are delivered within 24 hours of the shoot. Full-resolution files are released after payment in full. Video, virtual tours and all other add-ons are delivered within 48 hours of the shoot.</p>
 
   <h2>Build your estimate</h2>
   <p class="note">Choose a package or a standalone service, add what you need, and send the request. This is an estimate — the final quote is confirmed after the address, size and access are reviewed, and an invoice is issued then.</p>
@@ -95,8 +97,8 @@
   <form class="calc" id="estimate" action="https://formspree.io/f/mdeebppb" method="POST">
     <div class="calc-box">
     <h3>Packages</h3>
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Essential — from $649" data-price="649" data-name="Essential package"><span>Essential<small>Up to 15 images + 5 aerial photos + 1 property outline + 1 virtual staging + edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$649</span></label>
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Complete — from $899" data-price="899" data-name="Complete package" checked><span>Complete<small>Up to 25 images + 8 aerial photos + one 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough + 1 property outline + 1 virtual staging + edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$899</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="package" value="Essential — from $649" data-price="649" data-name="Essential package" checked><span>Essential<small>Up to 15 images + 5 aerial photos + 1 property outline + 1 virtual staging + edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$649</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="package" value="Complete — from $899" data-price="899" data-name="Complete package"><span>Complete<small>Up to 25 images + 8 aerial photos + one 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough + 1 property outline + 1 virtual staging + edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$899</span></label>
     <label class="opt"><span class="left"><input type="radio" name="package" value="Premium — from $1,499" data-price="1499" data-name="Premium package"><span>Premium<small>Up to 30 images + 8 aerial photos + one 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough + 360 tour up to 10,000 sq ft, hosting included + 1 property outline + 1 virtual staging + edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$1,499</span></label>
     </div>
     <div class="calc-box">
@@ -181,12 +183,12 @@
     </select>
     </div>
 
-    <div class="sumrow"><span>Subtotal</span><span id="subtotal">$899</span></div>
-    <div class="sumrow"><span>Sales tax (8.25%)</span><span id="salestax">$74.17</span></div>
-    <div class="total"><span class="tlabel" id="total-label">Estimated total</span><span class="tsum" id="total">$973.17</span></div>
+    <div class="sumrow"><span>Subtotal</span><span id="subtotal">$649</span></div>
+    <div class="sumrow"><span>Sales tax (8.25%)</span><span id="salestax">$53.54</span></div>
+    <div class="total"><span class="tlabel" id="total-label">Estimated total</span><span class="tsum" id="total">$702.54</span></div>
     <div id="quote-lines"></div>
     <p class="fine">Edited photo previews within 24 hours of the shoot. Video, virtual tours and add-ons within 48 hours of the shoot.</p>
-    <p class="fine">Enter the property address and we confirm travel and tax on the final quote. Travel within 30 miles of downtown Fort Worth is included. Sales tax estimated at the Fort Worth rate of 8.25%. Final amount confirmed on the invoice. Estimate only. Large campuses, multifamily and multi-building properties are quoted individually.</p>
+    <p class="fine">Enter the property address and I confirm travel and tax on the final quote. Travel within 30 miles of downtown Fort Worth is included. Sales tax estimated at the Fort Worth rate of 8.25%. Final amount confirmed on the invoice. Estimate only. Large campuses, multifamily and multi-building properties are quoted individually.</p>
 
     <h3>Your details</h3>
     <label class="f" for="name">Name</label>
@@ -201,21 +203,47 @@
     <input id="address" name="property_address" type="text" autocomplete="street-address" required>
     <label class="f" for="date">Preferred date</label>
     <input id="date" name="preferred_date" type="date">
-    <input type="hidden" name="estimate_subtotal" id="estimate_subtotal" value="$899">
-    <input type="hidden" name="estimate_sales_tax" id="estimate_sales_tax" value="$74.17">
-    <input type="hidden" name="estimate_total" id="estimate_total" value="$973.17">
+    <input type="hidden" name="estimate_subtotal" id="estimate_subtotal" value="$649">
+    <input type="hidden" name="estimate_sales_tax" id="estimate_sales_tax" value="$53.54">
+    <input type="hidden" name="estimate_total" id="estimate_total" value="$702.54">
     <input type="hidden" name="estimate_details" id="estimate_details" value="">
     <input type="hidden" name="_subject" value="Pricing estimate request — eugenestillmark.com">
-    <p class="fine">We reply within one business day. See <a href="privacy.html" style="color:#111;">Privacy</a>.</p>
+    <p class="fine">I reply within one business day. See <a href="privacy.html" style="color:#111;">Privacy</a>.</p>
     <button class="btn" type="submit">Send request</button>
   </form>
+
+  <h2>Frequently asked questions</h2>
+  <div class="item">
+    <p class="value">How do I prepare the property for the shoot?</p>
+    <p class="note">Have the property photo-ready before the scheduled start: access confirmed (keys, access cards, lockbox or alarm codes in advance), lights on and working, vehicles moved away from the facade and entrance, tenants and security informed. The full checklist is on the <a href="prep.html" style="color:#111;">Shoot Prep</a> page.</p>
+  </div>
+  <div class="item">
+    <p class="value">What happens if the weather is bad?</p>
+    <p class="note">Exterior and aerial shoots depend on weather. If conditions are unsuitable for exterior or drone work, I reschedule that portion to another day by mutual agreement at no charge. If interiors are completed and only exterior or aerial work is postponed, one return visit is included within the service area.</p>
+  </div>
+  <div class="item">
+    <p class="value">How fast will I receive the photos?</p>
+    <p class="note">Edited photo previews within 24 hours of the shoot. Full-resolution files are released after payment in full. Video, virtual tours and add-ons are delivered within 48 hours of the shoot.</p>
+  </div>
+  <div class="item">
+    <p class="value">Can you fly a drone at my property?</p>
+    <p class="note">I fly all aerial work under FAA Part 107 rules. Where controlled airspace requires it — near airports such as Dallas Love Field, DFW, Addison and Meacham — I request authorization through LAANC for the specific location and time, subject to FAA approval.</p>
+  </div>
+  <div class="item">
+    <p class="value">How and when do I pay?</p>
+    <p class="note">No deposit. You pay in full only after you have seen the edited previews, through Square or PayPal. Full-resolution files are released after payment in full.</p>
+  </div>
+  <div class="item">
+    <p class="value">What is the cancellation policy?</p>
+    <p class="note">Cancelling or rescheduling more than 48 hours before the scheduled start is free of charge. 24–48 hours before, a $100 fee applies; less than 24 hours before, a $150 fee applies.</p>
+  </div>
 
   <div class="item">
     <p class="label">Service Area</p>
     <p class="note">Based in Fort Worth, serving Dallas–Fort Worth and surrounding cities. Travel within 30 miles of downtown Fort Worth is included.</p>
   </div>
 </main>
-<footer>© ES Photography LLC · Dallas–Fort Worth, Texas · <a href="tel:+16823941344" style="color:#333;">(682) 394-1344</a> · <a href="mailto:info@eugenestillmark.com" style="color:#333;">info@eugenestillmark.com</a> <a href="prep.html" style="color:#333;margin-left:16px;">Shoot Prep</a> <a href="terms.html" style="color:#333;margin-left:16px;">Terms</a> <a href="privacy.html" style="color:#333;margin-left:16px;">Privacy</a> <a href="pay.html" style="color:#333;margin-left:16px;">Payment</a></footer>
+<footer>© ES Photography LLC · Dallas–Fort Worth, Texas · <a href="tel:+16823941344" style="color:#333;">(682) 394-1344</a> · <a href="mailto:info@eugenestillmark.com" style="color:#333;">info@eugenestillmark.com</a> <a href="prep.html" style="color:#333;margin-left:16px;">Shoot Prep</a> <a href="terms.html" style="color:#333;margin-left:16px;">Terms</a> <a href="privacy.html" style="color:#333;margin-left:16px;">Privacy</a> <a href="pay.html" style="color:#333;margin-left:16px;">Payment</a> <a href="roofs.html" style="color:#333;margin-left:16px;">Roofs</a></footer>
 <script>
 (function () {
   var form = document.getElementById('estimate');

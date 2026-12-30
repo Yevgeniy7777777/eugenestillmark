@@ -41,6 +41,7 @@
   <nav>
     <a href="portfolio.html">Portfolio</a>
     <a href="services.html">Services</a>
+    <a href="roofs.html">Roofs</a>
     <a href="pricing.html">Pricing</a>
     <a href="credentials.html">Credentials</a>
     <a href="about.html">About</a>
@@ -49,7 +50,8 @@
 </header>
 <main>
   <h1>Book a Shoot</h1>
-  <p class="intro">Tell us about the property in Dallas–Fort Worth or surrounding cities. You will receive a quote and available dates within one business day.</p>
+  <p class="intro">Tell me about the property in Dallas–Fort Worth or surrounding cities. You will receive a quote and available dates within one business day.</p>
+  <p style="font-size:16px;line-height:1.6;margin:-24px 0 40px;">No deposit. You pay in full only after you have seen the edited previews.</p>
   <form id="booking" action="https://formspree.io/f/mdeebppb" method="POST">
     <label for="name">Name</label>
     <input id="name" name="name" type="text" autocomplete="name" required>
@@ -88,6 +90,9 @@
       <label><input type="radio" name="package" value="Complete"> Complete</label>
       <label><input type="radio" name="package" value="Premium"> Premium</label>
       <label><input type="radio" name="package" value="Photography only"> Photography only</label>
+      <label><input type="radio" name="package" value="Video only"> Video only</label>
+      <label><input type="radio" name="package" value="Aerial only"> Aerial only</label>
+      <label><input type="radio" name="package" value="360 tour only"> 360 tour only</label>
       <label><input type="radio" name="package" value="Roof documentation only"> Roof documentation only</label>
       <label><input type="radio" name="package" value="Not sure — recommend a package"> Not sure — recommend a package</label>
     </div>
@@ -101,6 +106,8 @@
       <label><input type="checkbox" name="addons" value="Property outline"> Property outline</label>
       <label><input type="checkbox" name="addons" value="Virtual staging"> Virtual staging</label>
       <label><input type="checkbox" name="addons" value="Roof documentation"> Roof documentation</label>
+      <label><input type="checkbox" name="addons" value="Item removal"> Item removal</label>
+      <label><input type="checkbox" name="addons" value="Rush previews"> Rush previews</label>
     </div>
 
     <label for="use">Intended use</label>
@@ -117,13 +124,13 @@
     <label for="notes">Notes</label>
     <textarea id="notes" name="notes"></textarea>
 
-    <p style="margin-top:24px;font-size:14px;">We reply within one business day. See <a href="privacy.html" style="color:#000;">Privacy</a>.</p>
+    <p style="margin-top:24px;font-size:14px;">I reply within one business day. See <a href="privacy.html" style="color:#000;">Privacy</a>.</p>
     <button type="submit">Send request</button>
     <p id="status"></p>
     <p style="margin-top:24px;font-size:14px;">Need a faster reply? Text <a href="sms:+16823941344" style="color:#000;text-underline-offset:4px;">(682) 394-1344</a></p>
   </form>
 </main>
-<footer>© ES Photography LLC · Dallas–Fort Worth, Texas · <a href="tel:+16823941344" style="color:#333;">(682) 394-1344</a> · <a href="mailto:info@eugenestillmark.com" style="color:#333;">info@eugenestillmark.com</a> <a href="prep.html" style="color:#333;margin-left:16px;">Shoot Prep</a> <a href="terms.html" style="color:#333;margin-left:16px;">Terms</a> <a href="privacy.html" style="color:#333;margin-left:16px;">Privacy</a> <a href="pay.html" style="color:#333;margin-left:16px;">Payment</a></footer>
+<footer>© ES Photography LLC · Dallas–Fort Worth, Texas · <a href="tel:+16823941344" style="color:#333;">(682) 394-1344</a> · <a href="mailto:info@eugenestillmark.com" style="color:#333;">info@eugenestillmark.com</a> <a href="prep.html" style="color:#333;margin-left:16px;">Shoot Prep</a> <a href="terms.html" style="color:#333;margin-left:16px;">Terms</a> <a href="privacy.html" style="color:#333;margin-left:16px;">Privacy</a> <a href="pay.html" style="color:#333;margin-left:16px;">Payment</a> <a href="roofs.html" style="color:#333;margin-left:16px;">Roofs</a></footer>
 <script>
   const form = document.getElementById('booking');
   const status = document.getElementById('status');
@@ -138,7 +145,7 @@
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
       if (res.ok) {
         form.reset();
-        status.textContent = 'Thank you. Your request has been received — we will reply within one business day.';
+        status.textContent = 'Thank you. Your request has been received — I will reply within one business day.';
       } else {
         status.textContent = 'Something went wrong. Please email info@eugenestillmark.com.';
       }
