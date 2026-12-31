@@ -17,7 +17,9 @@
   body { background: #b8b8b8; color: #111; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
   header { display: flex; justify-content: space-between; align-items: center; padding: 24px 48px; }
   .logo { font-size: 18px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; text-decoration: none; color: #111; }
-  .logo img { height: 84px; width: auto; display: block; }
+  .logo-name { display: block; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 36px; font-weight: 300; letter-spacing: 0; text-transform: none; line-height: 1; white-space: nowrap; color: #111; }
+  .logo-tall { font-size: 65px; }
+  .logo-role { display: block; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1; text-align: right; margin-top: 4px; padding-right: 2px; color: #111; }
   nav a { margin-left: 32px; color: #111; text-decoration: none; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
   nav a:hover { text-decoration: underline; }
   main { flex: 1; padding: 64px 48px; max-width: 760px; }
@@ -30,10 +32,13 @@
   footer a { margin-left: 16px; }
   @media (max-width: 700px) { header { padding: 16px 20px; flex-direction: column; gap: 12px; } nav a { margin: 0 8px; font-size: 11px; } nav { text-align: center; } main { padding: 40px 20px; } footer { padding: 24px 20px; } }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
-  <a class="logo" href="index.html"><img src="logo-card.png" alt="Eugene Stillmark — Photographer"></a>
+  <a class="logo" href="index.html" aria-label="Eugene Stillmark — Photographer"><span class="logo-name"><span class="logo-tall">E</span>ugene <span class="logo-tall">S</span>tillmark</span><span class="logo-role">Photographer</span></a>
   <nav>
     <a href="portfolio.html">Portfolio</a>
     <a href="services.html">Services</a>
@@ -58,7 +63,7 @@
   <h2>Video, 360 tours, floor plans and roof documentation</h2>
   <p>Property video, 360 virtual tours, floor plans and virtually staged images are licensed on the same terms as the images: after full payment, a perpetual, non-exclusive, non-transferable license to market, lease, sell or manage the photographed property. Music in a property video is licensed for marketing that property; it may not be extracted or reused separately.</p>
   <p>The hosted 360 tour remains online with no fixed term. Backup galleries and downloadable final files are kept for 90 days after delivery; request a file transfer within that period if you want to host the tour yourself.</p>
-  <p>Floor plans are marketing floor plans produced with Cubicasa. Dimensions are approximate and the plan is not a survey or construction document; it must not be relied on for construction, renovation or legal purposes.</p>
+  <p>Floor plans are marketing floor plans produced with CubiCasa. Dimensions are approximate and the plan is not a survey or construction document; it must not be relied on for construction, renovation or legal purposes.</p>
   <p>Roof documentation is photographic documentation only. It is not a roof inspection, engineering assessment, condition diagnosis or leak-detection service, and no repair recommendations are made. Images should be interpreted by a qualified roofing professional or adjuster.</p>
   <p>Roof documentation images may be used by the client for property records, insurance claims, due diligence, warranty and closeout documentation, and the client's own project marketing. They may not be resold as stock or used to represent another property.</p>
 

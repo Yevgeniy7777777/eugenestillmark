@@ -17,7 +17,9 @@
   body { background: #b8b8b8; color: #111; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
   header { display: flex; justify-content: space-between; align-items: center; padding: 24px 48px; }
   .logo { font-size: 18px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; text-decoration: none; color: #111; }
-  .logo img { height: 84px; width: auto; display: block; }
+  .logo-name { display: block; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 36px; font-weight: 300; letter-spacing: 0; text-transform: none; line-height: 1; white-space: nowrap; color: #111; }
+  .logo-tall { font-size: 65px; }
+  .logo-role { display: block; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1; text-align: right; margin-top: 4px; padding-right: 2px; color: #111; }
   nav a { margin-left: 32px; color: #111; text-decoration: none; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
   nav a:hover { text-decoration: underline; }
   main { flex: 1; padding: 64px 48px; max-width: 860px; }
@@ -52,10 +54,13 @@
   .fine { font-size: 13px; line-height: 1.6; color: #333; margin-top: 16px; }
   @media (max-width: 700px) { header { padding: 16px 20px; flex-direction: column; gap: 12px; } nav a { margin: 0 8px; font-size: 11px; } nav { text-align: center; } main { padding: 40px 20px; } .calc-box { padding: 20px; } .total { position: sticky; bottom: 0; background: #b8b8b8; padding-bottom: 12px; z-index: 5; } .total .tsum { font-size: 26px; } }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
-  <a class="logo" href="index.html"><img src="logo-card.png" alt="Eugene Stillmark — Photographer"></a>
+  <a class="logo" href="index.html" aria-label="Eugene Stillmark — Photographer"><span class="logo-name"><span class="logo-tall">E</span>ugene <span class="logo-tall">S</span>tillmark</span><span class="logo-role">Photographer</span></a>
   <nav>
     <a href="portfolio.html">Portfolio</a>
     <a href="services.html">Services</a>
@@ -180,11 +185,11 @@
       <option value="Additional virtual staging, 5 images +$195" data-qty="5" data-price="195" data-name="Additional virtual staging, 5 images">5 images — +$195</option>
       <option value="Additional virtual staging, 10 images +$390" data-qty="10" data-price="390" data-name="Additional virtual staging, 10 images">10 images — +$390</option>
     </select>
-    <div class="opt"><span class="left"><label for="floorplan">Floor plan<small>Marketing floor plan (Cubicasa), add-on during a shoot: $149 up to 5,000 sq ft; larger spaces priced by size. Dimensions are approximate.</small></label></span></div>
+    <div class="opt"><span class="left"><label for="floorplan">Floor plan<small>Marketing floor plan (CubiCasa), add-on during a shoot: $149 up to 5,000 sq ft; larger spaces priced by size. Dimensions are approximate.</small></label></span></div>
     <select id="floorplan" name="floor_plan">
       <option value="No floor plan" data-price="0" data-name="No floor plan">No floor plan</option>
-      <option value="Floor plan (Cubicasa), up to 5,000 sq ft +$149" data-price="149" data-name="Floor plan up to 5,000 sq ft">Up to 5,000 sq ft — +$149</option>
-      <option value="Floor plan (Cubicasa), over 5,000 sq ft — by quote" data-price="0" data-name="Floor plan over 5,000 sq ft" data-quote="floor plan">Over 5,000 sq ft — priced by size</option>
+      <option value="Floor plan (CubiCasa), up to 5,000 sq ft +$149" data-price="149" data-name="Floor plan up to 5,000 sq ft">Up to 5,000 sq ft — +$149</option>
+      <option value="Floor plan (CubiCasa), over 5,000 sq ft — by quote" data-price="0" data-name="Floor plan over 5,000 sq ft" data-quote="floor plan">Over 5,000 sq ft — priced by size</option>
     </select>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Rush delivery +$149" data-price="149" data-name="Rush delivery"><span>Rush delivery<small>Edited previews by 10 PM on the shoot day; full-resolution files released after payment in full</small></span></span><span class="price">+$149</span></label>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="10 additional images +$150" data-price="150" data-name="10 additional images"><span>10 additional images<small>Bundle price, $15 per image, beyond the package count. Single additional images $25 each</small></span></span><span class="price">+$150</span></label>
