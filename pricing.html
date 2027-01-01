@@ -236,13 +236,13 @@
     <label class="f" for="email">Email</label>
     <input id="email" name="email" type="email" autocomplete="email" required>
     <label class="f" for="phone">Phone</label>
-    <input id="phone" name="phone" type="tel" autocomplete="tel">
-    <label class="f" for="company">Company</label>
-    <input id="company" name="company" type="text" autocomplete="organization">
+    <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+    <label class="f" for="company">Company or broker name</label>
+    <input id="company" name="company" type="text" autocomplete="organization" required>
     <label class="f" for="address">Property address</label>
     <input id="address" name="property_address" type="text" autocomplete="street-address" required>
     <label class="f" for="sqft">Approximate size (sq ft)</label>
-    <input id="sqft" name="square_feet" type="number" min="0" placeholder="e.g. 8,000">
+    <input id="sqft" name="square_feet" type="number" min="0" placeholder="e.g. 8,000" required>
     <label class="f" for="type">Property type</label>
     <select id="type" name="property_type" required>
       <option value="" selected disabled>Select property type</option>
@@ -265,7 +265,7 @@
       <option>Other</option>
     </select>
     <label class="f" for="date">Preferred date</label>
-    <input id="date" name="preferred_date" type="date">
+    <input id="date" name="preferred_date" type="date" required>
     <input type="hidden" name="estimate_subtotal" id="estimate_subtotal" value="$0">
     <input type="hidden" name="estimate_sales_tax" id="estimate_sales_tax" value="$0.00">
     <input type="hidden" name="estimate_total" id="estimate_total" value="$0.00">
