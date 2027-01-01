@@ -150,11 +150,11 @@
     <label class="opt"><span class="left"><input type="radio" name="roof_addon" value="Roof documentation add-on, 25,000–50,000 sq ft +$699" data-price="699" data-name="Roof documentation 25,000–50,000 sq ft (add-on)"><span>25,000–50,000 sq ft</span></span><span class="price">+$699</span></label>
     <label class="opt"><span class="left"><input type="radio" name="roof_addon" value="Roof documentation add-on, over 50,000 sq ft — by quote" data-price="0" data-name="Roof documentation over 50,000 sq ft (add-on)" data-quote="roof documentation"><span>Over 50,000 sq ft</span></span><span class="price">by quote</span></label>
     <h4>Floor plan</h4>
-    <div class="opt"><span class="left"><label for="floorplan">Floor plan<small id="floorplan-note">Marketing floor plan (CubiCasa), add-on during a shoot: $149 up to 5,000 sq ft; larger spaces priced by size. Dimensions are approximate.</small></label></span></div>
+    <div class="opt"><span class="left"><label for="floorplan">Floor plan<small id="floorplan-note">Marketing floor plan, add-on during a shoot: $149 up to 5,000 sq ft; larger spaces priced by size. Dimensions are approximate.</small></label></span></div>
     <select id="floorplan" name="floor_plan">
       <option value="No floor plan" data-price="0" data-name="No floor plan">No floor plan</option>
-      <option value="Floor plan (CubiCasa), up to 5,000 sq ft +$149" data-price="149" data-name="Floor plan up to 5,000 sq ft">Up to 5,000 sq ft — +$149</option>
-      <option value="Floor plan (CubiCasa), over 5,000 sq ft — by quote" data-price="0" data-name="Floor plan over 5,000 sq ft" data-quote="floor plan">Over 5,000 sq ft — priced by size</option>
+      <option value="Floor plan, up to 5,000 sq ft +$149" data-price="149" data-name="Floor plan up to 5,000 sq ft">Up to 5,000 sq ft — +$149</option>
+      <option value="Floor plan, over 5,000 sq ft — by quote" data-price="0" data-name="Floor plan over 5,000 sq ft" data-quote="floor plan">Over 5,000 sq ft — priced by size</option>
     </select>
     <h4>Processing</h4>
     <div class="opt"><span class="left"><label for="outline">Property outline images<small>One outline image is included in Essential, Complete and Premium. Outside those packages, and for each additional outline image, $25 per image</small></label></span></div>
@@ -240,6 +240,8 @@
     <input id="company" name="company" type="text" autocomplete="organization">
     <label class="f" for="address">Property address</label>
     <input id="address" name="property_address" type="text" autocomplete="street-address" required>
+    <label class="f" for="sqft">Approximate size (sq ft)</label>
+    <input id="sqft" name="square_feet" type="number" min="0" placeholder="e.g. 8,000">
     <label class="f" for="type">Property type</label>
     <select id="type" name="property_type">
       <option>Office</option>
@@ -320,7 +322,7 @@
   var VIDEO_NOTE = 'One 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough';
   var floorplanSel = document.getElementById('floorplan');
   var floorplanNote = document.getElementById('floorplan-note');
-  var FLOORPLAN_NOTE = 'Marketing floor plan (CubiCasa), add-on during a shoot: $149 up to 5,000 sq ft; larger spaces priced by size. Dimensions are approximate.';
+  var FLOORPLAN_NOTE = 'Marketing floor plan, add-on during a shoot: $149 up to 5,000 sq ft; larger spaces priced by size. Dimensions are approximate.';
   function money(n) { return '$' + n.toLocaleString('en-US'); }
   function money2(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function setAddon(box, note, price, blocked, blockedNote, blockedPrice) {
