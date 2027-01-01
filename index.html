@@ -15,18 +15,21 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: #b8b8b8; color: #111; }
-  header { position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 24px 48px; background: #b8b8b8; z-index: 10; }
-  .logo { font-size: 18px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 24px 48px; background: #b8b8b8; }
+  .logo { text-decoration: none; color: #111; }
   .logo-name { display: block; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 36px; font-weight: 300; letter-spacing: 0; text-transform: none; line-height: 1; white-space: nowrap; color: #111; }
   .logo-tall { font-size: 65px; }
   .logo-role { display: block; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1; text-align: right; margin-top: 4px; padding-right: 2px; color: #111; }
   nav a { margin-left: 32px; color: #111; text-decoration: none; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
   nav a:hover { text-decoration: underline; }
+  a:focus-visible, .btn:focus-visible, button:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  footer a:hover { text-decoration: underline; }
+  nav a[aria-current="page"] { text-decoration: underline; }
 
   /* Headline sits on the grey background, never on the photograph,
      so every word stays readable. Lots of air; one small photograph
      tucked into the lower right corner. */
-  .intro { padding: 176px 48px 118px; display: grid; grid-template-columns: minmax(0, 1fr) min(655px, 50vw); column-gap: 48px; align-items: start; }
+  .intro { padding: 64px 48px 118px; display: grid; grid-template-columns: minmax(0, 1fr) min(655px, 50vw); column-gap: 48px; align-items: start; }
 .intro-text { display: flex; flex-direction: column; align-self: stretch; }
 .intro-text .btn { margin-top: auto; align-self: flex-start; }
   .intro .place { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; margin-top: 26px; margin-bottom: 0; }
@@ -40,8 +43,8 @@
   .photo figcaption { position: absolute; top: 100%; left: 0; right: 0; margin-top: 14px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #333; text-align: right; }
 
   .area { padding: 88px 48px 96px; max-width: 860px; }
-  .area h2 { font-size: 24px; font-weight: 500; letter-spacing: -0.5px; margin-bottom: 16px; }
-  .area p { font-size: 16px; line-height: 1.7; margin-bottom: 14px; }
+  .area h2 { font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 500; letter-spacing: -0.5px; margin-bottom: 16px; }
+  .area p { font-size: 16px; line-height: 1.65; margin-bottom: 14px; }
 
   footer { padding: 32px 48px; font-size: 12px; letter-spacing: 1px; color: #333; border-top: 1px solid #888; line-height: 1.8; }
   .links { margin-top: 8px; }
@@ -51,13 +54,15 @@
     header { padding: 16px 20px; flex-direction: column; gap: 12px; }
     nav a { margin: 0 8px; font-size: 11px; } nav { text-align: center; }
     .intro-text { text-align: center; }
-    .intro { padding: 168px 20px 96px; grid-template-columns: 1fr; }
+    .intro { padding: 40px 20px 96px; grid-template-columns: 1fr; }
     .intro-text .btn { margin-top: 36px; align-self: center; }
     .intro h1 { font-size: 38px; letter-spacing: 0; }
     .photo { width: min(420px, 78%); justify-self: center; margin-top: 48px; }
     .photo figcaption { text-align: center; }
     .area { padding: 64px 20px 72px; }
     footer { padding: 24px 20px; }
+    .logo-name { font-size: 30px; }
+    .logo-tall { font-size: 54px; }
   }
 </style>
 <script type="application/ld+json">
@@ -78,7 +83,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>

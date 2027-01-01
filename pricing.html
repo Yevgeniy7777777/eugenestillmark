@@ -16,16 +16,19 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #b8b8b8; color: #111; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
   header { display: flex; justify-content: space-between; align-items: center; padding: 24px 48px; }
-  .logo { font-size: 18px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; text-decoration: none; color: #111; }
+  .logo { text-decoration: none; color: #111; }
   .logo-name { display: block; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 36px; font-weight: 300; letter-spacing: 0; text-transform: none; line-height: 1; white-space: nowrap; color: #111; }
   .logo-tall { font-size: 65px; }
   .logo-role { display: block; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1; text-align: right; margin-top: 4px; padding-right: 2px; color: #111; }
   nav a { margin-left: 32px; color: #111; text-decoration: none; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
   nav a:hover { text-decoration: underline; }
+  a:focus-visible, .btn:focus-visible, button:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  footer a:hover { text-decoration: underline; }
+  nav a[aria-current="page"] { text-decoration: underline; }
   main { flex: 1; padding: 64px 48px; max-width: 860px; }
-  h1 { font-size: 36px; font-weight: 500; letter-spacing: -1px; margin-bottom: 16px; }
-  h2 { font-size: 22px; font-weight: 500; margin: 48px 0 8px; }
-  .intro { font-size: 16px; line-height: 1.6; margin-bottom: 40px; }
+  h1 { font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 36px; font-weight: 500; letter-spacing: -1px; margin-bottom: 16px; }
+  h2 { font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 500; letter-spacing: -0.5px; margin: 48px 0 8px; }
+  .intro { font-size: 16px; line-height: 1.65; margin-bottom: 40px; }
   .item { border-top: 1px solid #888; padding: 28px 0; }
   .label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
   .value { font-size: 20px; font-weight: 500; margin-bottom: 8px; }
@@ -44,25 +47,26 @@
   details.addons[open] > summary::after { content: "–"; }
   .addons .note { margin-top: 14px; }
   .addons h4 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 24px 0 2px; }
-  .opt { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid #999; font-size: 15px; line-height: 1.5; cursor: pointer; }
+  .opt { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid #888; font-size: 15px; line-height: 1.5; cursor: pointer; }
   .opt:first-of-type { border-top: none; }
   .opt .left { display: flex; gap: 12px; align-items: baseline; }
   .opt input { accent-color: #111; width: 16px; height: 16px; flex: none; position: relative; top: 2px; }
   .opt .price { font-weight: 500; white-space: nowrap; }
   .opt small { display: block; color: #333; font-size: 13px; }
-  select, input[type=text], input[type=email], input[type=tel], input[type=date] { width: 100%; padding: 12px; margin: 6px 0 16px; background: transparent; border: 1px solid #666; border-radius: 0; color: #111; font-family: inherit; font-size: 15px; }
+  select, input[type=text], input[type=email], input[type=tel], input[type=date] { width: 100%; padding: 12px; margin: 6px 0 16px; background: transparent; border: 1px solid #666; border-radius: 0; color: #111; font-family: inherit; font-size: 16px; }
   label.f { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
-  .sumrow { display: flex; justify-content: space-between; align-items: baseline; margin-top: 24px; padding-top: 16px; border-top: 1px solid #999; font-size: 15px; }
+  select:focus, input:focus { outline: 2px solid #111; outline-offset: 1px; }
+  .sumrow { display: flex; justify-content: space-between; align-items: baseline; margin-top: 24px; padding-top: 16px; border-top: 1px solid #888; font-size: 15px; }
   .sumrow + .sumrow { margin-top: 0; padding-top: 8px; border-top: none; }
   .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid #111; margin-top: 16px; padding-top: 20px; }
   .total .tlabel { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
   .total .tsum { font-size: 34px; font-weight: 500; }
   .fine { font-size: 13px; line-height: 1.6; color: #333; margin-top: 16px; }
-  @media (max-width: 700px) { header { padding: 16px 20px; flex-direction: column; gap: 12px; } nav a { margin: 0 8px; font-size: 11px; } nav { text-align: center; } main { padding: 40px 20px; } .calc-box { padding: 20px; } .total { position: sticky; bottom: 0; background: #b8b8b8; padding-bottom: 12px; z-index: 5; } .total .tsum { font-size: 26px; } }
+  @media (max-width: 700px) { header { padding: 16px 20px; flex-direction: column; gap: 12px; } nav a { margin: 0 8px; font-size: 11px; } nav { text-align: center; } main { padding: 40px 20px; } .calc-box { padding: 20px; } .total { position: sticky; bottom: 0; background: #b8b8b8; padding-bottom: 12px; z-index: 5; } .total .tsum { font-size: 26px; } h1 { font-size: 30px; } .logo-name { font-size: 30px; } .logo-tall { font-size: 54px; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
@@ -71,7 +75,7 @@
     <a href="portfolio.html">Portfolio</a>
     <a href="services.html">Services</a>
     <a href="roofs.html">Roofs</a>
-    <a href="pricing.html">Pricing</a>
+    <a href="pricing.html" aria-current="page">Pricing</a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
   </nav>
