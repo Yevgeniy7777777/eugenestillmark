@@ -33,15 +33,17 @@
      tucked into the lower right corner. */
   .intro { padding: 36px 48px 40px; display: grid; grid-template-columns: minmax(0, 1fr) min(755px, 50vw); column-gap: 48px; align-items: start; }
 .intro-text { display: flex; flex-direction: column; align-self: stretch; }
-.intro-text .btn { align-self: flex-start; }
+.intro-text .btn { align-self: flex-start; margin-top: auto; }
   .intro .place { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; margin-top: 26px; margin-bottom: 0; }
   .intro h1 { font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: clamp(38px, 4.4vw, 58px); font-weight: 300; letter-spacing: -0.5px; line-height: 1.08; }
+  .intro h1 .hl { display: block; }
+  .intro h1 .hl-last { text-align: right; }
   .btn { display: inline-block; margin-top: 44px; padding: 16px 40px; background: transparent; border: 2px solid #111; border-radius: 0; color: #111; text-decoration: none; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; width: fit-content; }
   .btn:hover { background: #111; color: #b8b8b8; }
 
   /* The atrium, small in the corner — a framed print on a grey wall. */
   .photo { align-self: start; justify-self: end; width: 100%; margin-right: 0; position: relative; }
-  .photo img { display: block; width: 100%; height: clamp(260px, calc(100vh - 461px), 513px); aspect-ratio: 3 / 2; object-fit: cover; }
+  .photo img { display: block; width: 100%; height: clamp(260px, calc(100vh - 524px), 513px); aspect-ratio: 3 / 2; object-fit: cover; }
   .photo figcaption { position: absolute; top: 100%; left: 0; right: 0; margin-top: 14px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #333; text-align: right; }
 
   .intro-text .lead { font-size: 16px; line-height: 1.65; margin-top: 20px; max-width: 46ch; }
@@ -57,6 +59,8 @@
     .intro { padding: 40px 20px 96px; grid-template-columns: 1fr; }
     .intro-text .btn { margin-top: 36px; align-self: center; }
     .intro h1 { font-size: 38px; letter-spacing: 0; }
+    .intro h1 .hl { display: inline; }
+    .intro h1 .hl-last { text-align: inherit; }
     .photo { width: min(420px, 78%); justify-self: center; margin-top: 48px; }
     .photo figcaption { text-align: center; }
     footer { padding: 24px 20px; }
@@ -102,7 +106,7 @@
 
 <section class="intro">
   <div class="intro-text">
-    <h1>Architectural &amp; Commercial Real Estate Photography</h1>
+    <h1><span class="hl">Architectural &amp; Commercial</span> <span class="hl">Real Estate</span> <span class="hl hl-last">Photography</span></h1>
     <p class="place">Dallas–Fort Worth, Texas</p>
     <p class="lead">Exteriors, interiors and FAA Part 107 drone photography and videography — one consistent set of images to market the property.</p>
     <p class="lead">Photo, drone, video, floor plans and roof documentation. Packages from $649.</p>
