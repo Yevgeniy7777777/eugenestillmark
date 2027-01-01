@@ -46,6 +46,11 @@
   details.addons > summary::-webkit-details-marker { display: none; }
   details.addons > summary::after { content: "+"; font-size: 20px; font-weight: 400; letter-spacing: 0; line-height: 1; }
   details.addons[open] > summary::after { content: "–"; }
+  details.faq { border-top: 1px solid #888; padding: 20px 0; }
+  details.faq > summary { list-style: none; cursor: pointer; font-size: 17px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  details.faq > summary::-webkit-details-marker { display: none; }
+  details.faq > summary::after { content: "+"; font-size: 20px; font-weight: 400; line-height: 1; }
+  details.faq[open] > summary::after { content: "–"; }
   .addons .note { margin-top: 14px; }
   .addons h4 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 24px 0 2px; }
   .opt { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid #888; font-size: 15px; line-height: 1.5; cursor: pointer; }
@@ -276,30 +281,30 @@
   </form>
 
   <h2>Frequently asked questions</h2>
-  <div class="item">
-    <p class="value">How do I prepare the property for the shoot?</p>
+  <details class="faq">
+    <summary>How do I prepare the property for the shoot?</summary>
     <p class="note">Have the property photo-ready before the scheduled start: access confirmed (keys, access cards, lockbox or alarm codes in advance), lights on and working, vehicles moved away from the facade and entrance, tenants and security informed. The full checklist is on the <a href="prep.html" style="color:#111;">Shoot Prep</a> page.</p>
-  </div>
-  <div class="item">
-    <p class="value">What happens if the weather is bad?</p>
+  </details>
+  <details class="faq">
+    <summary>What happens if the weather is bad?</summary>
     <p class="note">Exterior and aerial shoots depend on weather. If conditions are unsuitable for exterior or drone work, I reschedule that portion to another day by mutual agreement at no charge. If interiors are completed and only exterior or aerial work is postponed, one return visit is included within the service area.</p>
-  </div>
-  <div class="item">
-    <p class="value">How fast will I receive the photos?</p>
+  </details>
+  <details class="faq">
+    <summary>How fast will I receive the photos?</summary>
     <p class="note">Edited photo previews within 24 hours of the shoot. Full-resolution files are released after payment in full. Video and add-ons are delivered within 48 hours of the shoot.</p>
-  </div>
-  <div class="item">
-    <p class="value">Can you fly a drone at my property?</p>
+  </details>
+  <details class="faq">
+    <summary>Can you fly a drone at my property?</summary>
     <p class="note">I fly all aerial work under FAA Part 107 rules. Where controlled airspace requires it — near airports such as Dallas Love Field, DFW, Addison and Meacham — I request authorization through LAANC for the specific location and time, subject to FAA approval.</p>
-  </div>
-  <div class="item">
-    <p class="value">How and when do I pay?</p>
+  </details>
+  <details class="faq">
+    <summary>How and when do I pay?</summary>
     <p class="note">No deposit. You pay in full only after you have seen the edited previews, through Square or PayPal. Full-resolution files are released after payment in full.</p>
-  </div>
-  <div class="item">
-    <p class="value">What is the cancellation policy?</p>
+  </details>
+  <details class="faq">
+    <summary>What is the cancellation policy?</summary>
     <p class="note">Cancelling or rescheduling more than 48 hours before the scheduled start is free of charge. 24–48 hours before, a $100 fee applies; less than 24 hours before, a $150 fee applies.</p>
-  </div>
+  </details>
 
   <div class="item">
     <p class="label">Service Area</p>
