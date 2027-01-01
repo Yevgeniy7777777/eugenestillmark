@@ -60,7 +60,8 @@
     .intro-text { text-align: center; }
     .intro { padding: 40px 20px 96px; grid-template-columns: 1fr; }
     .intro-text .btn { margin-top: 36px; align-self: center; }
-    .intro h1 { font-size: 38px; letter-spacing: 0; }
+    .intro h1 { font-size: 30px; letter-spacing: 0; }
+    .intro h1 .w-a { display: block; }
     .intro h1 .hl { display: inline; }
     .intro h1 .hl-last { text-align: inherit; }
     .photo { width: min(420px, 78%); justify-self: center; margin-top: 48px; }
@@ -70,7 +71,7 @@
     .logo-tall { font-size: 54px; }
     .logo-e { margin-right: -3px; }
   }
-@media (max-width: 1599px) {
+@media (min-width: 701px) and (max-width: 1599px) {
   .intro h1 { align-self: stretch; font-size: clamp(38px, 4.4vw, 58px); }
   .intro h1 .hl { display: inline; }
   .intro h1 .hl-first { white-space: normal; }
@@ -114,7 +115,7 @@
 
 <section class="intro">
   <div class="intro-text">
-    <h1><span class="hl hl-first">Architectural &amp; Commercial Real Estate</span> <span class="hl hl-last">Photography</span></h1>
+    <h1><span class="hl hl-first"><span class="w-a">Architectural &amp; Commercial</span> Real Estate</span> <span class="hl hl-last">Photography</span></h1>
     <p class="place">Dallas–Fort Worth, Texas</p>
     <p class="lead">Exteriors, interiors and FAA Part 107 drone photography and videography — one consistent set of images to market the property.</p>
     <p class="lead">Photo, drone, video, floor plans and roof documentation. Packages from $649.</p>
