@@ -92,6 +92,12 @@
     <p class="note">HDR photography up to 25 images, 8 aerial photos, one 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough, one property outline image, one virtual staging image, and edited photo previews within 24 hours of the shoot. The full marketing set in one visit.</p>
   </div>
 
+  <div class="item">
+    <p class="label">Premium</p>
+    <p class="value">from $1,199</p>
+    <p class="note">HDR photography up to 30 images, 8 aerial photos, one 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough, a floor plan of the property, one property outline image, two virtual staging images, and edited photo previews within 24 hours of the shoot.</p>
+  </div>
+
 
   <p class="note" style="margin-top:28px;">No deposit. You pay in full only after you have seen the edited previews.</p>
 
@@ -104,6 +110,7 @@
     <h3>Packages</h3>
     <label class="opt"><span class="left"><input type="radio" name="package" value="Essential — from $649" data-price="649" data-name="Essential package" checked><span>Essential<small>Up to 15 images + 5 aerial photos + 1 property outline + 1 virtual staging + edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$649</span></label>
     <label class="opt"><span class="left"><input type="radio" name="package" value="Complete — from $899" data-price="899" data-name="Complete package"><span>Complete<small>Up to 25 images + 8 aerial photos + one 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough + 1 property outline + 1 virtual staging + edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$899</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="package" value="Premium — from $1,199" data-price="1199" data-name="Premium package"><span>Premium<small>Up to 30 images + 8 aerial photos + one 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough + floor plan + 1 property outline + 2 virtual staging + edited photo previews within 24 hours of the shoot</small></span></span><span class="price">$1,199</span></label>
     </div>
     <div class="calc-box">
     <h3>Standalone services</h3>
@@ -135,14 +142,14 @@
     <label class="opt"><span class="left"><input type="radio" name="roof_addon" value="Roof documentation add-on, 25,000–50,000 sq ft +$699" data-price="699" data-name="Roof documentation 25,000–50,000 sq ft (add-on)"><span>25,000–50,000 sq ft</span></span><span class="price">+$699</span></label>
     <label class="opt"><span class="left"><input type="radio" name="roof_addon" value="Roof documentation add-on, over 50,000 sq ft — by quote" data-price="0" data-name="Roof documentation over 50,000 sq ft (add-on)" data-quote="roof documentation"><span>Over 50,000 sq ft</span></span><span class="price">by quote</span></label>
     <h4>Floor plan</h4>
-    <div class="opt"><span class="left"><label for="floorplan">Floor plan<small>Marketing floor plan (CubiCasa), add-on during a shoot: $149 up to 5,000 sq ft; larger spaces priced by size. Dimensions are approximate.</small></label></span></div>
+    <div class="opt"><span class="left"><label for="floorplan">Floor plan<small id="floorplan-note">Marketing floor plan (CubiCasa), add-on during a shoot: $149 up to 5,000 sq ft; larger spaces priced by size. Dimensions are approximate.</small></label></span></div>
     <select id="floorplan" name="floor_plan">
       <option value="No floor plan" data-price="0" data-name="No floor plan">No floor plan</option>
       <option value="Floor plan (CubiCasa), up to 5,000 sq ft +$149" data-price="149" data-name="Floor plan up to 5,000 sq ft">Up to 5,000 sq ft — +$149</option>
       <option value="Floor plan (CubiCasa), over 5,000 sq ft — by quote" data-price="0" data-name="Floor plan over 5,000 sq ft" data-quote="floor plan">Over 5,000 sq ft — priced by size</option>
     </select>
     <h4>Processing</h4>
-    <div class="opt"><span class="left"><label for="outline">Property outline images<small>One outline image is included in Essential and Complete. Outside those packages, and for each additional outline image, $25 per image</small></label></span></div>
+    <div class="opt"><span class="left"><label for="outline">Property outline images<small>One outline image is included in Essential, Complete and Premium. Outside those packages, and for each additional outline image, $25 per image</small></label></span></div>
     <select id="outline" name="property_outline_images">
       <option value="No additional property outline images" data-price="0" data-name="No additional property outline images">No additional outline images</option>
       <option value="1 property outline image +$25" data-price="25" data-name="1 additional property outline image">1 image — +$25</option>
@@ -171,7 +178,7 @@
       <option value="Item removal, 5 images +$100" data-price="100" data-name="Item removal, 5 images">5 images — +$100</option>
       <option value="Item removal, 10 images +$200" data-price="200" data-name="Item removal, 10 images">10 images — +$200</option>
     </select>
-    <div class="opt"><span class="left"><label for="staging">Virtual staging<small>Digital furnishing for empty spaces. One image included in Essential and Complete; each additional image $39</small></label></span></div>
+    <div class="opt"><span class="left"><label for="staging">Virtual staging<small>Digital furnishing for empty spaces. One image included in Essential and Complete, two images included in Premium; each additional image $39</small></label></span></div>
     <select id="staging" name="virtual_staging_images">
       <option value="No additional virtual staging" data-qty="0" data-price="0" data-name="No additional virtual staging">No additional virtual staging</option>
       <option value="Additional virtual staging, 1 image +$39" data-qty="1" data-price="39" data-name="Additional virtual staging, 1 image">1 image — +$39</option>
@@ -284,6 +291,9 @@
   var videoNote = document.getElementById('video-note');
   var videoPrice = document.getElementById('video-price');
   var VIDEO_NOTE = 'One 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough';
+  var floorplanSel = document.getElementById('floorplan');
+  var floorplanNote = document.getElementById('floorplan-note');
+  var FLOORPLAN_NOTE = 'Marketing floor plan (CubiCasa), add-on during a shoot: $149 up to 5,000 sq ft; larger spaces priced by size. Dimensions are approximate.';
   function money(n) { return '$' + n.toLocaleString('en-US'); }
   function money2(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function setAddon(box, note, price, blocked, blockedNote, blockedPrice) {
@@ -296,11 +306,12 @@
     var roofOnly = pkgName.indexOf('Roof documentation only') === 0;
     var videoOnly = pkgName === 'Video only';
     var aerialOnly = pkgName.indexOf('Aerial') === 0;
-    // A1: video add-on state — included in Complete, is itself the Video only package, or unavailable with Roof only
-    var videoBlocked = pkgName === 'Complete package' || roofOnly || videoOnly;
+    // A1: video add-on state — included in Complete/Premium, is itself the Video only package, or unavailable with Roof only
+    var videoBlocked = pkgName === 'Complete package' || pkgName === 'Premium package' || roofOnly || videoOnly;
     var videoStateNote = VIDEO_NOTE, videoStatePrice = '+$499';
     if (roofOnly) { videoStateNote = 'Not available with Roof documentation only'; videoStatePrice = '—'; }
     else if (pkgName === 'Complete package') { videoStateNote = 'Included in the Complete package'; videoStatePrice = 'Included'; }
+    else if (pkgName === 'Premium package') { videoStateNote = 'Included in the Premium package'; videoStatePrice = 'Included'; }
     else if (videoOnly) { videoStateNote = 'Included in the Video only package'; videoStatePrice = 'Included'; }
     setAddon(videoBox, videoNote, videoPrice, videoBlocked, videoStateNote, videoStatePrice);
     // Roof-only mode disables photo add-ons and the roof add-on lines
@@ -318,12 +329,19 @@
       var sel = document.getElementById(id);
       if (roofOnly || ((videoOnly || aerialOnly) && id === 'outline')) { sel.selectedIndex = 0; sel.disabled = true; } else { sel.disabled = false; }
     });
+    // Floor plan is included in Premium — lock the add-on so it is not charged twice
+    if (pkgName === 'Premium package') {
+      floorplanSel.selectedIndex = 0; floorplanSel.disabled = true;
+      floorplanNote.textContent = 'Included in the Premium package';
+    } else {
+      floorplanNote.textContent = FLOORPLAN_NOTE;
+    }
     ['twilight', 'itemremoval', 'singleimages'].forEach(function (id) {
       var sel = document.getElementById(id);
       if (roofOnly || videoOnly || aerialOnly) { sel.selectedIndex = 0; sel.disabled = true; } else { sel.disabled = false; }
     });
     var staging = document.getElementById('staging');
-    var stagingIncluded = pkgName === 'Essential package' || pkgName === 'Complete package';
+    var stagingIncluded = pkgName === 'Essential package' || pkgName === 'Complete package' || pkgName === 'Premium package';
     Array.prototype.forEach.call(staging.options, function (opt) {
       var qty = parseInt(opt.dataset.qty, 10);
       var price = parseInt(opt.dataset.price, 10);
