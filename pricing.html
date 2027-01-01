@@ -243,7 +243,8 @@
     <label class="f" for="sqft">Approximate size (sq ft)</label>
     <input id="sqft" name="square_feet" type="number" min="0" placeholder="e.g. 8,000">
     <label class="f" for="type">Property type</label>
-    <select id="type" name="property_type">
+    <select id="type" name="property_type" required>
+      <option value="" selected disabled>Select property type</option>
       <option>Office</option>
       <option>Industrial / Warehouse</option>
       <option>Retail</option>
@@ -255,7 +256,8 @@
       <option>Other</option>
     </select>
     <label class="f" for="use">Intended use</label>
-    <select id="use" name="intended_use">
+    <select id="use" name="intended_use" required>
+      <option value="" selected disabled>Select intended use</option>
       <option>Listing / Leasing</option>
       <option>Owner or company marketing</option>
       <option>Advertising</option>
