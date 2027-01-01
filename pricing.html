@@ -238,6 +238,25 @@
     <input id="company" name="company" type="text" autocomplete="organization">
     <label class="f" for="address">Property address</label>
     <input id="address" name="property_address" type="text" autocomplete="street-address" required>
+    <label class="f" for="type">Property type</label>
+    <select id="type" name="property_type">
+      <option>Office</option>
+      <option>Industrial / Warehouse</option>
+      <option>Retail</option>
+      <option>Restaurant / Hospitality</option>
+      <option>Multifamily</option>
+      <option>Medical</option>
+      <option>Mixed-use</option>
+      <option>Land</option>
+      <option>Other</option>
+    </select>
+    <label class="f" for="use">Intended use</label>
+    <select id="use" name="intended_use">
+      <option>Listing / Leasing</option>
+      <option>Owner or company marketing</option>
+      <option>Advertising</option>
+      <option>Other</option>
+    </select>
     <label class="f" for="date">Preferred date</label>
     <input id="date" name="preferred_date" type="date">
     <input type="hidden" name="estimate_subtotal" id="estimate_subtotal" value="$0">
