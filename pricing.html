@@ -59,6 +59,8 @@
   .accf-toggle:checked + .accf-head::after { content: "\2013"; }
   .accf-panel { display: none; }
   .accf-toggle:checked ~ .accf-panel { display: block; }
+  .faq-wrap { margin-top: 48px; }
+  .faq-main-head { font-size: 24px; letter-spacing: -0.5px; }
   .addons .note { margin-top: 14px; }
   .addons h4 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 24px 0 2px; }
   .opt { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid #888; font-size: 15px; line-height: 1.5; cursor: pointer; }
@@ -298,7 +300,7 @@
     </div>
   </form>
 
-  <h2>Frequently asked questions</h2>
+  <div class="accf faq-wrap"><input class="accf-toggle" type="checkbox" id="faqmain"><label class="accf-head faq-main-head" for="faqmain">Frequently asked questions</label><div class="accf-panel">
   <div class="accf faq-acc"><input class="accf-toggle" type="checkbox" id="faq1"><label class="accf-head" for="faq1">How do I prepare the property for the shoot?</label><div class="accf-panel">
     <p class="note">Have the property photo-ready before the scheduled start: access confirmed (keys, access cards, lockbox or alarm codes in advance), lights on and working, vehicles moved away from the facade and entrance, tenants and security informed. The full checklist is on the <a href="prep.html" style="color:#111;">Shoot Prep</a> page.</p>
   </div></div>
@@ -322,6 +324,7 @@
   </div></div>
   <div class="accf faq-acc"><input class="accf-toggle" type="checkbox" id="faq8"><label class="accf-head" for="faq8">What is the cancellation policy?</label><div class="accf-panel">
     <p class="note">Cancelling or rescheduling more than 48 hours before the scheduled start is free of charge. 24–48 hours before, a $100 fee applies; less than 24 hours before, a $150 fee applies.</p>
+  </div></div>
   </div></div>
 
   <div class="item">
