@@ -368,17 +368,10 @@
     var standaloneNames = {};
     form.querySelectorAll('input[name=standalone]:checked').forEach(function (el) { standaloneNames[el.dataset.name] = true; });
     var videoOnly = !!standaloneNames['Video only'];
-    var aerialOnly = !!standaloneNames['Aerial / drone only, 10 aerial photos'] || !!standaloneNames['Aerial drone clip only'];
-    var photoOnly = !!standaloneNames['Photography only'];
-    var anyStandalone = videoOnly || aerialOnly || photoOnly;
-    var roofSolo = roofOnly && !pkg && !anyStandalone;
-    var videoSolo = videoOnly && !pkg && !roofOnly && !aerialOnly && !photoOnly;
-    var aerialSolo = aerialOnly && !pkg && !roofOnly && !videoOnly && !photoOnly;
     // Video add-on: blocked when a selected item already includes the video, or on a roof-only job
-    var videoBlocked = pkgName === 'Complete package' || pkgName === 'Premium package' || videoOnly || roofSolo;
+    var videoBlocked = pkgName === 'Complete package' || pkgName === 'Premium package' || videoOnly;
     var videoStateNote = VIDEO_NOTE, videoStatePrice = '+$499';
-    if (roofSolo) { videoStateNote = 'Not available with Roof documentation only'; videoStatePrice = '\u2014'; }
-    else if (pkgName === 'Complete package') { videoStateNote = 'Included in the Complete package'; videoStatePrice = 'Included'; }
+    if (pkgName === 'Complete package') { videoStateNote = 'Included in the Complete package'; videoStatePrice = 'Included'; }
     else if (pkgName === 'Premium package') { videoStateNote = 'Included in the Premium package'; videoStatePrice = 'Included'; }
     else if (videoOnly) { videoStateNote = 'Included in the Video only package'; videoStatePrice = 'Included'; }
     setAddon(videoBox, videoNote, videoPrice, videoBlocked, videoStateNote, videoStatePrice);
@@ -386,28 +379,14 @@
     form.querySelectorAll('input[name=roof_addon]').forEach(function (el, i) {
       if (roofOnly) { el.checked = i === 0; el.disabled = true; } else { el.disabled = false; }
     });
-    var photoBlockedAddons = ['10 additional aerial / drone photos', 'Aerial drone clip (separate file)', 'Rush delivery', '10 additional images'];
-    form.querySelectorAll('input[name=addons]').forEach(function (el) {
-      if (el !== videoBox) {
-        var block = (roofSolo || videoSolo || aerialSolo) && photoBlockedAddons.indexOf(el.dataset.name) !== -1 && !(videoSolo && el.dataset.name === 'Aerial drone clip (separate file)');
-        if (block) { el.checked = false; el.disabled = true; } else { el.disabled = false; }
-      }
-    });
-    ['outline', 'floorplan'].forEach(function (id) {
-      var sel = document.getElementById(id);
-      if (roofSolo || ((videoSolo || aerialSolo) && id === 'outline')) { sel.selectedIndex = 0; sel.disabled = true; } else { sel.disabled = false; }
-    });
     // Floor plan is included in Premium \u2014 lock the add-on so it is not charged twice
     if (pkgName === 'Premium package') {
       floorplanSel.selectedIndex = 0; floorplanSel.disabled = true;
       floorplanNote.textContent = 'Included in the Premium package';
     } else {
+      floorplanSel.disabled = false;
       floorplanNote.textContent = FLOORPLAN_NOTE;
     }
-    ['twilight', 'itemremoval', 'singleimages'].forEach(function (id) {
-      var sel = document.getElementById(id);
-      if (roofSolo || videoSolo || aerialSolo) { sel.selectedIndex = 0; sel.disabled = true; } else { sel.disabled = false; }
-    });
     var staging = document.getElementById('staging');
     var stagingIncluded = pkgName === 'Essential package' || pkgName === 'Complete package' || pkgName === 'Premium package';
     Array.prototype.forEach.call(staging.options, function (opt) {
@@ -425,7 +404,6 @@
         opt.dataset.name = (stagingIncluded ? 'Additional virtual staging, ' : 'Virtual staging, ') + qty + ' ' + noun;
       }
     });
-    if (roofSolo || videoSolo || aerialSolo) { staging.selectedIndex = 0; staging.disabled = true; } else { staging.disabled = false; }
 
     var sum = 0, parts = [], quotes = [];
     form.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked').forEach(function (el) {
