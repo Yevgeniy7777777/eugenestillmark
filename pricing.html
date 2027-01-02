@@ -404,7 +404,7 @@
     });
 
     var sum = 0, parts = [], quotes = [];
-    form.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked').forEach(function (el) {
+    form.querySelectorAll('input[name=package]:checked, input[name=standalone]:checked, input[name=roof_only]:checked, input[name=roof_addon]:checked, input[name=addons]:checked').forEach(function (el) {
       var price = parseInt(el.dataset.price, 10);
       sum += price;
       if (el.dataset.quote) { quotes.push(el.dataset.quote); parts.push(el.dataset.name + ' by quote'); }
