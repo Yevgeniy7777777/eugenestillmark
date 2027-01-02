@@ -234,6 +234,7 @@
     </select>
     </div>
 
+    <div id="order-block" hidden>
     <div class="sumrow"><span>Subtotal</span><span id="subtotal">$0</span></div>
     <div class="sumrow"><span>Sales tax (8.25%)</span><span id="salestax">$0.00</span></div>
     <div class="total"><span class="tlabel" id="total-label">Estimated total</span><span class="tsum" id="total">$0.00</span></div>
@@ -284,6 +285,7 @@
     <input type="hidden" name="_subject" value="Pricing estimate request — eugenestillmark.com">
     <p class="fine">I reply within one business day. See <a href="privacy.html" style="color:#111;">Privacy</a>.</p>
     <button class="btn" type="submit">Send request</button>
+    </div>
   </form>
 
   <h2>Frequently asked questions</h2>
@@ -338,6 +340,7 @@
   var taxInput = document.getElementById('estimate_sales_tax');
   var totalInput = document.getElementById('estimate_total');
   var detailsInput = document.getElementById('estimate_details');
+  var orderBlock = document.getElementById('order-block');
   var videoBox = document.getElementById('addon-video');
   var videoNote = document.getElementById('video-note');
   var videoPrice = document.getElementById('video-price');
@@ -435,6 +438,7 @@
     addSelect('travel', true);
     var tax = Math.round(sum * 0.0825 * 100) / 100;
     var total = Math.round((sum + tax) * 100) / 100;
+    orderBlock.hidden = !(sum > 0 || quotes.length > 0);
     var label = quotes.length ? 'Estimated total before quoted items' : 'Estimated total';
     totalLabel.textContent = label;
     quoteLines.innerHTML = quotes.map(function (q) {
