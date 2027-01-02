@@ -135,18 +135,18 @@
     <div class="calc-box">
     <details class="addons">
     <summary>Standalone services</summary>
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Photography only — from $449" data-price="449" data-name="Photography only"><span>Photography only<small>HDR marketing photography, up to 15 edited images, no drone</small></span></span><span class="price">$449</span></label>
+    <label class="opt"><span class="left"><input type="checkbox" name="standalone" value="Photography only — from $449" data-price="449" data-name="Photography only"><span>Photography only<small>HDR marketing photography, up to 15 edited images, no drone</small></span></span><span class="price">$449</span></label>
     <p class="note" style="margin:14px 0 4px;"><strong>Aerial / drone only</strong></p>
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Aerial / drone only, 10 aerial photos $299" data-price="299" data-name="Aerial / drone only, 10 aerial photos"><span>10 aerial photos<small>Facade, site, parking, context</small></span></span><span class="price">$299</span></label>
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Aerial drone clip only $399" data-price="399" data-name="Aerial drone clip only"><span>Aerial drone clip<small>A standalone 30–60 second orbit and reveal file</small></span></span><span class="price">$399</span></label>
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Video only — from $599" data-price="599" data-name="Video only"><span>Video only<small>One approximately 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough</small></span></span><span class="price">$599</span></label>
+    <label class="opt"><span class="left"><input type="checkbox" name="standalone" value="Aerial / drone only, 10 aerial photos $299" data-price="299" data-name="Aerial / drone only, 10 aerial photos"><span>10 aerial photos<small>Facade, site, parking, context</small></span></span><span class="price">$299</span></label>
+    <label class="opt"><span class="left"><input type="checkbox" name="standalone" value="Aerial drone clip only $399" data-price="399" data-name="Aerial drone clip only"><span>Aerial drone clip<small>A standalone 30–60 second orbit and reveal file</small></span></span><span class="price">$399</span></label>
+    <label class="opt"><span class="left"><input type="checkbox" name="standalone" value="Video only — from $599" data-price="599" data-name="Video only"><span>Video only<small>One approximately 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough</small></span></span><span class="price">$599</span></label>
 
     <p class="note" style="margin:14px 0 4px;"><strong>Roof documentation only</strong></p>
     <p class="note">Dated roof image grid and detail shots for owners, insurance agencies, adjusters and roofing companies. Photographic documentation only — no inspection, condition diagnosis, leak detection or repair recommendations.</p>
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Roof documentation only, up to 10,000 sq ft $499" data-price="499" data-name="Roof documentation only, up to 10,000 sq ft"><span>Up to 10,000 sq ft</span></span><span class="price">$499</span></label>
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Roof documentation only, 10,000–25,000 sq ft $649" data-price="649" data-name="Roof documentation only, 10,000–25,000 sq ft"><span>10,000–25,000 sq ft</span></span><span class="price">$649</span></label>
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Roof documentation only, 25,000–50,000 sq ft $899" data-price="899" data-name="Roof documentation only, 25,000–50,000 sq ft"><span>25,000–50,000 sq ft</span></span><span class="price">$899</span></label>
-    <label class="opt"><span class="left"><input type="radio" name="package" value="Roof documentation only, over 50,000 sq ft — by quote" data-price="0" data-name="Roof documentation only, over 50,000 sq ft" data-quote="roof documentation"><span>Over 50,000 sq ft</span></span><span class="price">by quote</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="roof_only" value="Roof documentation only, up to 10,000 sq ft $499" data-price="499" data-name="Roof documentation only, up to 10,000 sq ft"><span>Up to 10,000 sq ft</span></span><span class="price">$499</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="roof_only" value="Roof documentation only, 10,000–25,000 sq ft $649" data-price="649" data-name="Roof documentation only, 10,000–25,000 sq ft"><span>10,000–25,000 sq ft</span></span><span class="price">$649</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="roof_only" value="Roof documentation only, 25,000–50,000 sq ft $899" data-price="899" data-name="Roof documentation only, 25,000–50,000 sq ft"><span>25,000–50,000 sq ft</span></span><span class="price">$899</span></label>
+    <label class="opt"><span class="left"><input type="radio" name="roof_only" value="Roof documentation only, over 50,000 sq ft — by quote" data-price="0" data-name="Roof documentation only, over 50,000 sq ft" data-quote="roof documentation"><span>Over 50,000 sq ft</span></span><span class="price">by quote</span></label>
     </details>
     </div>
     <div class="calc-box">
@@ -363,33 +363,41 @@
   function recalc() {
     var pkg = form.querySelector('input[name=package]:checked');
     var pkgName = pkg ? pkg.dataset.name : '';
-    var roofOnly = pkgName.indexOf('Roof documentation only') === 0;
-    var videoOnly = pkgName === 'Video only';
-    var aerialOnly = pkgName.indexOf('Aerial') === 0;
-    // A1: video add-on state — included in Complete/Premium, is itself the Video only package, or unavailable with Roof only
-    var videoBlocked = pkgName === 'Complete package' || pkgName === 'Premium package' || roofOnly || videoOnly;
+    var roofTier = form.querySelector('input[name=roof_only]:checked');
+    var roofOnly = !!roofTier;
+    var standaloneNames = {};
+    form.querySelectorAll('input[name=standalone]:checked').forEach(function (el) { standaloneNames[el.dataset.name] = true; });
+    var videoOnly = !!standaloneNames['Video only'];
+    var aerialOnly = !!standaloneNames['Aerial / drone only, 10 aerial photos'] || !!standaloneNames['Aerial drone clip only'];
+    var photoOnly = !!standaloneNames['Photography only'];
+    var anyStandalone = videoOnly || aerialOnly || photoOnly;
+    var roofSolo = roofOnly && !pkg && !anyStandalone;
+    var videoSolo = videoOnly && !pkg && !roofOnly && !aerialOnly && !photoOnly;
+    var aerialSolo = aerialOnly && !pkg && !roofOnly && !videoOnly && !photoOnly;
+    // Video add-on: blocked when a selected item already includes the video, or on a roof-only job
+    var videoBlocked = pkgName === 'Complete package' || pkgName === 'Premium package' || videoOnly || roofSolo;
     var videoStateNote = VIDEO_NOTE, videoStatePrice = '+$499';
-    if (roofOnly) { videoStateNote = 'Not available with Roof documentation only'; videoStatePrice = '—'; }
+    if (roofSolo) { videoStateNote = 'Not available with Roof documentation only'; videoStatePrice = '\u2014'; }
     else if (pkgName === 'Complete package') { videoStateNote = 'Included in the Complete package'; videoStatePrice = 'Included'; }
     else if (pkgName === 'Premium package') { videoStateNote = 'Included in the Premium package'; videoStatePrice = 'Included'; }
     else if (videoOnly) { videoStateNote = 'Included in the Video only package'; videoStatePrice = 'Included'; }
     setAddon(videoBox, videoNote, videoPrice, videoBlocked, videoStateNote, videoStatePrice);
-    // Roof-only mode disables photo add-ons and the roof add-on lines
+    // A standalone roof tier replaces the roof add-on lines
     form.querySelectorAll('input[name=roof_addon]').forEach(function (el, i) {
       if (roofOnly) { el.checked = i === 0; el.disabled = true; } else { el.disabled = false; }
     });
     var photoBlockedAddons = ['10 additional aerial / drone photos', 'Aerial drone clip (separate file)', 'Rush delivery', '10 additional images'];
-    form.querySelectorAll('input[type=checkbox]').forEach(function (el) {
+    form.querySelectorAll('input[name=addons]').forEach(function (el) {
       if (el !== videoBox) {
-        var block = roofOnly || ((videoOnly || aerialOnly) && photoBlockedAddons.indexOf(el.dataset.name) !== -1 && (aerialOnly || el.dataset.name !== 'Aerial drone clip (separate file)'));
+        var block = (roofSolo || videoSolo || aerialSolo) && photoBlockedAddons.indexOf(el.dataset.name) !== -1 && !(videoSolo && el.dataset.name === 'Aerial drone clip (separate file)');
         if (block) { el.checked = false; el.disabled = true; } else { el.disabled = false; }
       }
     });
     ['outline', 'floorplan'].forEach(function (id) {
       var sel = document.getElementById(id);
-      if (roofOnly || ((videoOnly || aerialOnly) && id === 'outline')) { sel.selectedIndex = 0; sel.disabled = true; } else { sel.disabled = false; }
+      if (roofSolo || ((videoSolo || aerialSolo) && id === 'outline')) { sel.selectedIndex = 0; sel.disabled = true; } else { sel.disabled = false; }
     });
-    // Floor plan is included in Premium — lock the add-on so it is not charged twice
+    // Floor plan is included in Premium \u2014 lock the add-on so it is not charged twice
     if (pkgName === 'Premium package') {
       floorplanSel.selectedIndex = 0; floorplanSel.disabled = true;
       floorplanNote.textContent = 'Included in the Premium package';
@@ -398,7 +406,7 @@
     }
     ['twilight', 'itemremoval', 'singleimages'].forEach(function (id) {
       var sel = document.getElementById(id);
-      if (roofOnly || videoOnly || aerialOnly) { sel.selectedIndex = 0; sel.disabled = true; } else { sel.disabled = false; }
+      if (roofSolo || videoSolo || aerialSolo) { sel.selectedIndex = 0; sel.disabled = true; } else { sel.disabled = false; }
     });
     var staging = document.getElementById('staging');
     var stagingIncluded = pkgName === 'Essential package' || pkgName === 'Complete package' || pkgName === 'Premium package';
@@ -417,7 +425,7 @@
         opt.dataset.name = (stagingIncluded ? 'Additional virtual staging, ' : 'Virtual staging, ') + qty + ' ' + noun;
       }
     });
-    if (roofOnly || videoOnly || aerialOnly) { staging.selectedIndex = 0; staging.disabled = true; } else { staging.disabled = false; }
+    if (roofSolo || videoSolo || aerialSolo) { staging.selectedIndex = 0; staging.disabled = true; } else { staging.disabled = false; }
 
     var sum = 0, parts = [], quotes = [];
     form.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked').forEach(function (el) {
@@ -470,6 +478,18 @@
         (quotes.length ? '; Plus: ' + quotes.join(', ') + ' — quoted after review' : '') + ' (estimate)';
     }
   }
+  function makeToggleable(name) {
+    var radios = form.querySelectorAll('input[name="' + name + '"]');
+    radios.forEach(function (r) {
+      r.addEventListener('click', function () {
+        if (r.dataset.on === '1') { r.checked = false; r.dataset.on = '0'; }
+        else { radios.forEach(function (o) { o.dataset.on = '0'; }); r.dataset.on = '1'; }
+        recalc();
+      });
+    });
+  }
+  makeToggleable('package');
+  makeToggleable('roof_only');
   form.addEventListener('change', recalc);
   recalc();
   var saveBtn = document.getElementById('save-info');
