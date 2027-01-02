@@ -303,6 +303,10 @@
       <option>Advertising</option>
       <option>Other</option>
     </select>
+    <div id="use-other-wrap" hidden>
+      <label class="f" for="use_other">Please specify the intended use</label>
+      <input id="use_other" name="intended_use_other" type="text" placeholder="e.g. investor presentation, internal report">
+    </div>
     <label class="f" for="date">Preferred date</label>
     <div class="dpick"><input id="date" name="preferred_date" type="text" readonly required placeholder="Select a date" autocomplete="off"><div class="dp-panel" id="dp-panel" hidden></div></div>
     <input type="hidden" name="estimate_subtotal" id="estimate_subtotal" value="$0">
@@ -367,6 +371,20 @@
   var videoNote = document.getElementById('video-note');
   var videoPrice = document.getElementById('video-price');
   document.getElementById('estimate').addEventListener('invalid', function(e){ e.target.form.classList.add('show-errors'); }, true);
+  (function () {
+    var useSel = document.getElementById('use');
+    var wrap = document.getElementById('use-other-wrap');
+    var other = document.getElementById('use_other');
+    if (!useSel || !wrap || !other) return;
+    function sync() {
+      var isOther = useSel.value === 'Other';
+      wrap.hidden = !isOther;
+      other.required = isOther;
+      if (!isOther) other.value = '';
+    }
+    useSel.addEventListener('change', sync);
+    sync();
+  })();
   var VIDEO_NOTE = 'One approximately 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough';
   var floorplanSel = document.getElementById('floorplan');
   var floorplanNote = document.getElementById('floorplan-note');
