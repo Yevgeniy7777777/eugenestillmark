@@ -36,23 +36,22 @@
   .note { font-size: 15px; line-height: 1.6; color: #222; }
   .btn { display: inline-block; margin-top: 40px; padding: 16px 40px; background: transparent; border: 2px solid #111; border-radius: 0; color: #111; text-decoration: none; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; font-family: inherit; }
   .btn:hover { background: #111; color: #b8b8b8; }
-  .btn.save { margin-top: 16px; padding: 12px 28px; font-size: 12px; }
-  #clear-info { background: none; border: none; padding: 0; margin-top: 8px; color: #555; font-size: 14px; font-family: inherit; text-decoration: underline; cursor: pointer; }
+  .save-line { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 15px; cursor: pointer; }
+  .save-line input { width: 18px; height: 18px; accent-color: #111; cursor: pointer; }
   footer { padding: 32px 48px; font-size: 12px; letter-spacing: 1px; color: #333; border-top: 1px solid #888; }
   .calc { margin-top: 16px; }
   .calc-box { border: 2px solid #111; padding: 32px; margin-bottom: 24px; }
   .calc-box + .sumrow { margin-top: 0; }
   .calc h3 { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin: 24px 0 12px; }
   .calc h3:first-child { margin-top: 0; }
-  details.addons > summary { list-style: none; cursor: pointer; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; display: flex; justify-content: space-between; align-items: center; }
-  details.addons > summary::-webkit-details-marker { display: none; }
-  details.addons > summary::after { content: "+"; font-size: 20px; font-weight: 400; letter-spacing: 0; line-height: 1; }
-  details.addons[open] > summary::after { content: "–"; }
-  details.faq { border-top: 1px solid #888; padding: 20px 0; }
-  details.faq > summary { list-style: none; cursor: pointer; font-size: 17px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  details.faq > summary::-webkit-details-marker { display: none; }
-  details.faq > summary::after { content: "+"; font-size: 20px; font-weight: 400; line-height: 1; }
-  details.faq[open] > summary::after { content: "–"; }
+  .acc-head { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; background: none; border: none; padding: 0; font-family: inherit; color: inherit; text-align: left; }
+  .acc-head::after { content: "+"; font-size: 20px; font-weight: 400; line-height: 1; }
+  .acc.open > .acc-head::after { content: "–"; }
+  .acc-panel { display: none; }
+  .acc.open > .acc-panel { display: block; }
+  .addons-acc > .acc-head { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+  .faq-acc { border-top: 1px solid #888; padding: 20px 0; }
+  .faq-acc > .acc-head { font-size: 17px; font-weight: 500; }
   .addons .note { margin-top: 14px; }
   .addons h4 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 24px 0 2px; }
   .opt { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid #888; font-size: 15px; line-height: 1.5; cursor: pointer; }
@@ -133,8 +132,8 @@
     <label class="opt"><span class="left"><input type="radio" name="package" value="Premium — from $1,199" data-price="1199" data-name="Premium package"><span>Premium<small>Up to 30 images + 8 aerial photos + one approximately 60-second property video, horizontal or vertical, combining aerial drone footage with an exterior and interior walkthrough + floor plan + 1 property outline + 2 virtual staging</small></span></span><span class="price">$1,199</span></label>
     </div>
     <div class="calc-box">
-    <details class="addons">
-    <summary>Standalone services</summary>
+    <div class="acc addons-acc">
+    <button class="acc-head" type="button">Standalone services</button><div class="acc-panel">
     <label class="opt"><span class="left"><input type="checkbox" name="standalone" value="Photography only — from $449" data-price="449" data-name="Photography only"><span>Photography only<small>HDR marketing photography, up to 15 edited images, no drone</small></span></span><span class="price">$449</span></label>
     <p class="note" style="margin:14px 0 4px;"><strong>Aerial / drone only</strong></p>
     <label class="opt"><span class="left"><input type="checkbox" name="standalone" value="Aerial / drone only, 10 aerial photos $299" data-price="299" data-name="Aerial / drone only, 10 aerial photos"><span>10 aerial photos<small>Facade, site, parking, context</small></span></span><span class="price">$299</span></label>
@@ -147,11 +146,11 @@
     <label class="opt"><span class="left"><input type="radio" name="roof_only" value="Roof documentation only, 10,000–25,000 sq ft $649" data-price="649" data-name="Roof documentation only, 10,000–25,000 sq ft"><span>10,000–25,000 sq ft</span></span><span class="price">$649</span></label>
     <label class="opt"><span class="left"><input type="radio" name="roof_only" value="Roof documentation only, 25,000–50,000 sq ft $899" data-price="899" data-name="Roof documentation only, 25,000–50,000 sq ft"><span>25,000–50,000 sq ft</span></span><span class="price">$899</span></label>
     <label class="opt"><span class="left"><input type="radio" name="roof_only" value="Roof documentation only, over 50,000 sq ft — by quote" data-price="0" data-name="Roof documentation only, over 50,000 sq ft" data-quote="roof documentation"><span>Over 50,000 sq ft</span></span><span class="price">by quote</span></label>
-    </details>
+    </div></div>
     </div>
     <div class="calc-box">
-    <details class="addons">
-    <summary>Add-ons</summary>
+    <div class="acc addons-acc">
+    <button class="acc-head" type="button">Add-ons</button><div class="acc-panel">
     <p class="note">Add-ons are added to a package at the same property, during the same visit where applicable. Separate trips are priced as shown.</p>
     <h4>Drone and video</h4>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="10 additional aerial / drone photos +$219" data-price="219" data-name="10 additional aerial / drone photos"><span>10 additional aerial / drone photos<small>Facade, site, parking, context</small></span></span><span class="price">+$219</span></label>
@@ -223,7 +222,7 @@
     </select>
     <h4>Rush</h4>
     <label class="opt"><span class="left"><input type="checkbox" name="addons" value="Rush delivery +$149" data-price="149" data-name="Rush delivery"><span>Rush delivery<small>Edited previews by 10 PM on the shoot day; full-resolution files released after payment in full</small></span></span><span class="price">+$149</span></label>
-    </details>
+    </div></div>
     </div>
     <div class="calc-box">
     <h3><label for="travel">Travel from downtown Fort Worth</label></h3>
@@ -286,46 +285,45 @@
     <input type="hidden" name="estimate_details" id="estimate_details" value="">
     <input type="hidden" name="_subject" value="Pricing estimate request — eugenestillmark.com">
     <p class="fine">I reply within one business day. See <a href="privacy.html" style="color:#111;">Privacy</a>.</p>
-    <button class="btn save" type="button" id="save-info">Save my details on this device</button>
+    <label class="save-line"><input type="checkbox" id="save-info"> Save my details on this device</label>
     <p class="fine" id="save-note" hidden></p>
-    <button type="button" id="clear-info" hidden>Clear saved details</button>
     <button class="btn" type="submit">Send request</button>
     </div>
   </form>
 
   <h2>Frequently asked questions</h2>
-  <details class="faq">
-    <summary>How do I prepare the property for the shoot?</summary>
+  <div class="acc faq-acc">
+    <button class="acc-head" type="button">How do I prepare the property for the shoot?</button><div class="acc-panel">
     <p class="note">Have the property photo-ready before the scheduled start: access confirmed (keys, access cards, lockbox or alarm codes in advance), lights on and working, vehicles moved away from the facade and entrance, tenants and security informed. The full checklist is on the <a href="prep.html" style="color:#111;">Shoot Prep</a> page.</p>
-  </details>
-  <details class="faq">
-    <summary>What happens if the weather is bad?</summary>
+  </div></div>
+  <div class="acc faq-acc">
+    <button class="acc-head" type="button">What happens if the weather is bad?</button><div class="acc-panel">
     <p class="note">Exterior and aerial shoots depend on weather. If conditions are unsuitable for exterior or drone work, I reschedule that portion to another day by mutual agreement at no charge. If interiors are completed and only exterior or aerial work is postponed, one return visit is included within the service area.</p>
-  </details>
-  <details class="faq">
-    <summary>How fast will I receive the photos?</summary>
+  </div></div>
+  <div class="acc faq-acc">
+    <button class="acc-head" type="button">How fast will I receive the photos?</button><div class="acc-panel">
     <p class="note">Edited photo previews within 24 hours of the shoot. Full-resolution files are released after payment in full. Video and add-ons are delivered within 48 hours of the shoot.</p>
-  </details>
-  <details class="faq">
-    <summary>Can you fly a drone at my property?</summary>
+  </div></div>
+  <div class="acc faq-acc">
+    <button class="acc-head" type="button">Can you fly a drone at my property?</button><div class="acc-panel">
     <p class="note">I fly all aerial work under FAA Part 107 rules. Where controlled airspace requires it — near airports such as Dallas Love Field, DFW, Addison and Meacham — I request authorization through LAANC for the specific location and time, subject to FAA approval.</p>
-  </details>
-  <details class="faq">
-    <summary>How and when do I pay?</summary>
+  </div></div>
+  <div class="acc faq-acc">
+    <button class="acc-head" type="button">How and when do I pay?</button><div class="acc-panel">
     <p class="note">No deposit. You pay in full only after you have seen the edited previews, through Square. Full-resolution files are released after payment in full.</p>
-  </details>
-  <details class="faq">
-    <summary>How can I use the images?</summary>
+  </div></div>
+  <div class="acc faq-acc">
+    <button class="acc-head" type="button">How can I use the images?</button><div class="acc-panel">
     <p class="note">After payment in full, you receive a perpetual, non-exclusive license to use the images to market, lease, sell or manage the photographed property — on CoStar, LoopNet, Crexi, MLS, your website, print, signage and social media posts about the property. Use by additional parties (owners, architects, tenants, a new broker) and advertising use require a separate license; see <a href="terms.html" style="color:#111;">Terms</a> for details.</p>
-  </details>
-  <details class="faq">
-    <summary>Can you provide a certificate of insurance and a W-9?</summary>
+  </div></div>
+  <div class="acc faq-acc">
+    <button class="acc-head" type="button">Can you provide a certificate of insurance and a W-9?</button><div class="acc-panel">
     <p class="note">Yes. A certificate of insurance and a W-9 are available on request — ask when you book and I will send them before the shoot.</p>
-  </details>
-  <details class="faq">
-    <summary>What is the cancellation policy?</summary>
+  </div></div>
+  <div class="acc faq-acc">
+    <button class="acc-head" type="button">What is the cancellation policy?</button><div class="acc-panel">
     <p class="note">Cancelling or rescheduling more than 48 hours before the scheduled start is free of charge. 24–48 hours before, a $100 fee applies; less than 24 hours before, a $150 fee applies.</p>
-  </details>
+  </div></div>
 
   <div class="item">
     <p class="label">Service Area</p>
@@ -470,9 +468,8 @@
   makeToggleable('roof_only');
   form.addEventListener('change', recalc);
   recalc();
-  var saveBtn = document.getElementById('save-info');
+  var saveBox = document.getElementById('save-info');
   var saveNote = document.getElementById('save-note');
-  var clearBtn = document.getElementById('clear-info');
   var LS_KEY = 'es_client_details';
   var DETAIL_IDS = ['name', 'email', 'phone', 'company'];
   function loadSaved() {
@@ -484,33 +481,36 @@
         var el = document.getElementById(id);
         if (el && !el.value && d[id]) el.value = d[id];
       });
+      saveBox.checked = true;
       saveNote.textContent = 'Your saved details were filled in from this device.';
       saveNote.hidden = false;
-      clearBtn.hidden = false;
     } catch (e) {}
   }
-  saveBtn.addEventListener('click', function () {
+  saveBox.addEventListener('change', function () {
     try {
-      var d = {};
-      DETAIL_IDS.forEach(function (id) { d[id] = document.getElementById(id).value.trim(); });
-      if (!d.name && !d.email && !d.phone && !d.company) {
-        saveNote.textContent = 'Fill in your details first, then save.';
+      if (saveBox.checked) {
+        var d = {};
+        DETAIL_IDS.forEach(function (id) { d[id] = document.getElementById(id).value.trim(); });
+        if (!d.name && !d.email && !d.phone && !d.company) {
+          saveBox.checked = false;
+          saveNote.textContent = 'Fill in your details first, then tick the box.';
+          saveNote.hidden = false;
+          return;
+        }
+        localStorage.setItem(LS_KEY, JSON.stringify(d));
+        saveNote.textContent = 'Saved on this device. Next time, your details will be filled in automatically.';
         saveNote.hidden = false;
-        return;
+      } else {
+        localStorage.removeItem(LS_KEY);
+        saveNote.textContent = 'Saved details removed from this device.';
+        saveNote.hidden = false;
       }
-      localStorage.setItem(LS_KEY, JSON.stringify(d));
-      saveNote.textContent = 'Saved on this device. Next time, your details will be filled in automatically.';
-      saveNote.hidden = false;
-      clearBtn.hidden = false;
     } catch (e) {}
   });
-  clearBtn.addEventListener('click', function () {
-    try { localStorage.removeItem(LS_KEY); } catch (e) {}
-    saveNote.textContent = 'Saved details cleared from this device.';
-    saveNote.hidden = false;
-    clearBtn.hidden = true;
-  });
   loadSaved();
+  document.querySelectorAll('.acc-head').forEach(function (h) {
+    h.addEventListener('click', function () { h.parentElement.classList.toggle('open'); });
+  });
 })();
 </script>
 </body>
