@@ -61,6 +61,23 @@
   .accf-toggle:checked ~ .accf-panel { display: block; }
   .faq-wrap { margin-top: 48px; }
   .faq-main-head { font-size: 24px; letter-spacing: -0.5px; }
+  .dpick { position: relative; margin: 6px 0 16px; }
+  .dpick input { margin: 0; cursor: pointer; }
+  form.show-errors input#date:placeholder-shown { border-color: #1a56db; box-shadow: inset 0 0 0 1px #1a56db; }
+  .dp-panel { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: #b8b8b8; border: 2px solid #111; padding: 14px; z-index: 40; }
+  .dp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .dp-title { font-size: 15px; font-weight: 500; letter-spacing: 1px; }
+  .dp-nav { background: none; border: 1px solid #111; color: #111; width: 34px; height: 34px; font-size: 18px; line-height: 1; cursor: pointer; font-family: inherit; }
+  .dp-nav:disabled { opacity: 0.3; cursor: default; }
+  .dp-week, .dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .dp-week span { text-align: center; font-size: 11px; letter-spacing: 1px; color: #444; padding: 4px 0; }
+  .dp-day { background: none; border: none; color: #111; font-family: inherit; font-size: 15px; padding: 9px 0; cursor: pointer; text-align: center; }
+  .dp-day:hover { background: #a8a8a8; }
+  .dp-day:disabled { color: #8a8a8a; cursor: default; }
+  .dp-day:disabled:hover { background: none; }
+  .dp-day.today { font-weight: 700; text-decoration: underline; }
+  .dp-day.sel { background: #111; color: #b8b8b8; }
+  .dp-blank { padding: 9px 0; }
   .addons .note { margin-top: 14px; }
   .addons h4 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 24px 0 2px; }
   .opt { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid #888; font-size: 15px; line-height: 1.5; cursor: pointer; }
@@ -287,7 +304,7 @@
       <option>Other</option>
     </select>
     <label class="f" for="date">Preferred date</label>
-    <input id="date" name="preferred_date" type="date" required>
+    <div class="dpick"><input id="date" name="preferred_date" type="text" readonly required placeholder="Select a date" autocomplete="off"><div class="dp-panel" id="dp-panel" hidden></div></div>
     <input type="hidden" name="estimate_subtotal" id="estimate_subtotal" value="$0">
     <input type="hidden" name="estimate_sales_tax" id="estimate_sales_tax" value="$0.00">
     <input type="hidden" name="estimate_total" id="estimate_total" value="$0.00">
@@ -510,6 +527,65 @@
     } catch (e) {}
   });
   loadSaved();
+  (function () {
+    var input = document.getElementById('date');
+    var panel = document.getElementById('dp-panel');
+    if (!input || !panel) return;
+    var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var view = new Date(today.getFullYear(), today.getMonth(), 1);
+    var maxView = new Date(today.getFullYear(), today.getMonth() + 12, 1);
+    var selected = null;
+    function render() {
+      var y = view.getFullYear(), m = view.getMonth();
+      var first = new Date(y, m, 1);
+      var startDay = first.getDay();
+      var days = new Date(y, m + 1, 0).getDate();
+      var html = '<div class="dp-head"><button type="button" class="dp-nav" id="dp-prev" aria-label="Previous month">&#8249;</button>'
+        + '<span class="dp-title">' + MONTHS[m] + ' ' + y + '</span>'
+        + '<button type="button" class="dp-nav" id="dp-next" aria-label="Next month">&#8250;</button></div>'
+        + '<div class="dp-week"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div><div class="dp-grid">';
+      for (var i = 0; i < startDay; i++) html += '<span class="dp-blank"></span>';
+      for (var dnum = 1; dnum <= days; dnum++) {
+        var dt = new Date(y, m, dnum);
+        var dis = dt < today ? ' disabled' : '';
+        var cls = 'dp-day' + (dt.getTime() === today.getTime() ? ' today' : '') + (selected && dt.getTime() === selected.getTime() ? ' sel' : '');
+        html += '<button type="button" class="' + cls + '" data-day="' + dnum + '"' + dis + '>' + dnum + '</button>';
+      }
+      html += '</div>';
+      panel.innerHTML = html;
+      var prev = document.getElementById('dp-prev');
+      var next = document.getElementById('dp-next');
+      prev.disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+      next.disabled = view >= maxView;
+      prev.addEventListener('click', function () { view = new Date(y, m - 1, 1); render(); });
+      next.addEventListener('click', function () { view = new Date(y, m + 1, 1); render(); });
+      panel.querySelectorAll('.dp-day').forEach(function (b) {
+        b.addEventListener('click', function () {
+          selected = new Date(y, m, parseInt(b.dataset.day, 10));
+          input.value = MONTHS[selected.getMonth()] + ' ' + selected.getDate() + ', ' + selected.getFullYear();
+          panel.hidden = true;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      });
+    }
+    input.addEventListener('click', function () {
+      if (panel.hidden) { render(); panel.hidden = false; } else { panel.hidden = true; }
+    });
+    document.addEventListener('click', function (e) {
+      if (!panel.hidden && !e.target.closest('.dpick')) panel.hidden = true;
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') panel.hidden = true; });
+    form.addEventListener('submit', function (e) {
+      if (!input.value) {
+        e.preventDefault();
+        form.classList.add('show-errors');
+        input.focus();
+        if (input.scrollIntoView) input.scrollIntoView({ block: 'center' });
+      }
+    });
+  })();
   document.querySelectorAll('.acc-head').forEach(function (h) {
     h.addEventListener('click', function () { h.parentElement.classList.toggle('open'); });
   });
