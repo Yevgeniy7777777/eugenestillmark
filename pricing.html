@@ -52,6 +52,13 @@
   .addons-acc > .acc-head { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
   .faq-acc { border-top: 1px solid #888; padding: 20px 0; }
   .faq-acc > .acc-head { font-size: 17px; font-weight: 500; }
+  .accf { position: relative; }
+  .accf-toggle { position: absolute; opacity: 0; pointer-events: none; }
+  .accf-head { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; font-family: inherit; color: inherit; text-align: left; font-size: 17px; font-weight: 500; }
+  .accf-head::after { content: "+"; font-size: 20px; font-weight: 400; line-height: 1; }
+  .accf-toggle:checked + .accf-head::after { content: "\2013"; }
+  .accf-panel { display: none; }
+  .accf-toggle:checked ~ .accf-panel { display: block; }
   .addons .note { margin-top: 14px; }
   .addons h4 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 24px 0 2px; }
   .opt { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid #888; font-size: 15px; line-height: 1.5; cursor: pointer; }
@@ -292,36 +299,28 @@
   </form>
 
   <h2>Frequently asked questions</h2>
-  <div class="acc faq-acc">
-    <button class="acc-head" type="button">How do I prepare the property for the shoot?</button><div class="acc-panel">
+  <div class="accf faq-acc"><input class="accf-toggle" type="checkbox" id="faq1"><label class="accf-head" for="faq1">How do I prepare the property for the shoot?</label><div class="accf-panel">
     <p class="note">Have the property photo-ready before the scheduled start: access confirmed (keys, access cards, lockbox or alarm codes in advance), lights on and working, vehicles moved away from the facade and entrance, tenants and security informed. The full checklist is on the <a href="prep.html" style="color:#111;">Shoot Prep</a> page.</p>
   </div></div>
-  <div class="acc faq-acc">
-    <button class="acc-head" type="button">What happens if the weather is bad?</button><div class="acc-panel">
+  <div class="accf faq-acc"><input class="accf-toggle" type="checkbox" id="faq2"><label class="accf-head" for="faq2">What happens if the weather is bad?</label><div class="accf-panel">
     <p class="note">Exterior and aerial shoots depend on weather. If conditions are unsuitable for exterior or drone work, I reschedule that portion to another day by mutual agreement at no charge. If interiors are completed and only exterior or aerial work is postponed, one return visit is included within the service area.</p>
   </div></div>
-  <div class="acc faq-acc">
-    <button class="acc-head" type="button">How fast will I receive the photos?</button><div class="acc-panel">
+  <div class="accf faq-acc"><input class="accf-toggle" type="checkbox" id="faq3"><label class="accf-head" for="faq3">How fast will I receive the photos?</label><div class="accf-panel">
     <p class="note">Edited photo previews within 24 hours of the shoot. Full-resolution files are released after payment in full. Video and add-ons are delivered within 48 hours of the shoot.</p>
   </div></div>
-  <div class="acc faq-acc">
-    <button class="acc-head" type="button">Can you fly a drone at my property?</button><div class="acc-panel">
+  <div class="accf faq-acc"><input class="accf-toggle" type="checkbox" id="faq4"><label class="accf-head" for="faq4">Can you fly a drone at my property?</label><div class="accf-panel">
     <p class="note">I fly all aerial work under FAA Part 107 rules. Where controlled airspace requires it — near airports such as Dallas Love Field, DFW, Addison and Meacham — I request authorization through LAANC for the specific location and time, subject to FAA approval.</p>
   </div></div>
-  <div class="acc faq-acc">
-    <button class="acc-head" type="button">How and when do I pay?</button><div class="acc-panel">
+  <div class="accf faq-acc"><input class="accf-toggle" type="checkbox" id="faq5"><label class="accf-head" for="faq5">How and when do I pay?</label><div class="accf-panel">
     <p class="note">No deposit. You pay in full only after you have seen the edited previews, through Square. Full-resolution files are released after payment in full.</p>
   </div></div>
-  <div class="acc faq-acc">
-    <button class="acc-head" type="button">How can I use the images?</button><div class="acc-panel">
+  <div class="accf faq-acc"><input class="accf-toggle" type="checkbox" id="faq6"><label class="accf-head" for="faq6">How can I use the images?</label><div class="accf-panel">
     <p class="note">After payment in full, you receive a perpetual, non-exclusive license to use the images to market, lease, sell or manage the photographed property — on CoStar, LoopNet, Crexi, MLS, your website, print, signage and social media posts about the property. Use by additional parties (owners, architects, tenants, a new broker) and advertising use require a separate license; see <a href="terms.html" style="color:#111;">Terms</a> for details.</p>
   </div></div>
-  <div class="acc faq-acc">
-    <button class="acc-head" type="button">Can you provide a certificate of insurance and a W-9?</button><div class="acc-panel">
+  <div class="accf faq-acc"><input class="accf-toggle" type="checkbox" id="faq7"><label class="accf-head" for="faq7">Can you provide a certificate of insurance and a W-9?</label><div class="accf-panel">
     <p class="note">Yes. A certificate of insurance and a W-9 are available on request — ask when you book and I will send them before the shoot.</p>
   </div></div>
-  <div class="acc faq-acc">
-    <button class="acc-head" type="button">What is the cancellation policy?</button><div class="acc-panel">
+  <div class="accf faq-acc"><input class="accf-toggle" type="checkbox" id="faq8"><label class="accf-head" for="faq8">What is the cancellation policy?</label><div class="accf-panel">
     <p class="note">Cancelling or rescheduling more than 48 hours before the scheduled start is free of charge. 24–48 hours before, a $100 fee applies; less than 24 hours before, a $150 fee applies.</p>
   </div></div>
 
